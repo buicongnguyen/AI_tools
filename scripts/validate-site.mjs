@@ -4,11 +4,13 @@ import path from "node:path";
 const root = process.cwd();
 const required = [
   "index.html",
+  "model-selection.html",
   "loop-engineering.html",
   "professional-ai-engineering.html",
   "software-engineering-cases.html",
   "assets/accessibility.css",
   "README.md",
+  "MODEL_SELECTION_GUIDE.md",
   "SOURCES.md",
   "CONTRIBUTING.md",
   "SECURITY.md",
@@ -106,6 +108,25 @@ for (const [file, expectedRows, requiredColumns] of [
 
 const sources = fs.readFileSync(path.join(root, "SOURCES.md"), "utf8");
 if (!/^Verified \d{4}-\d{2}-\d{2}\./m.test(sources)) fail("SOURCES.md: missing verification date");
+
+const modelGuide = fs.readFileSync(path.join(root, "MODEL_SELECTION_GUIDE.md"), "utf8");
+for (const modelId of [
+  "claude-fable-5",
+  "claude-opus-5",
+  "claude-sonnet-5",
+  "claude-haiku-4-5",
+  "gpt-5.6-sol",
+  "gpt-5.6-terra",
+  "gpt-5.6-luna"
+]) {
+  if (!modelGuide.includes(modelId)) fail(`MODEL_SELECTION_GUIDE.md: missing current model ID ${modelId}`);
+}
+for (const requiredRule of ["budget_tokens", "stop_reason", "frozen evaluation set", "smallest credible"]) {
+  if (!modelGuide.includes(requiredRule)) fail(`MODEL_SELECTION_GUIDE.md: missing routing guardrail "${requiredRule}"`);
+}
+if (!sources.startsWith("# Official Sources\n\nVerified 2026-07-25.")) {
+  fail("SOURCES.md: model guidance has not been verified for the current content pass (2026-07-25)");
+}
 
 if (failures.length) {
   console.error(failures.map((message) => `- ${message}`).join("\n"));

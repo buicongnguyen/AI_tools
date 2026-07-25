@@ -8,7 +8,11 @@ Use one brief per task. Fill it before implementation and update the evidence se
 - Date:
 - Owner / integration owner:
 - Repository / branch / worktree:
-- Tool and model:
+- Tool / harness:
+- Model ID and reasoning effort:
+- Client version and model availability checked:
+- Why this is the smallest credible model:
+- Model fallback / escalation rule:
 - Task type: small fix / unknown bug / feature / migration / hardware / security / deployment
 - Risk: low / medium / high
 - Operating mode: direct / plan / parallel isolated / human-gated

@@ -1,10 +1,14 @@
 # Content and repository review
 
-Reviewed: 2026-07-18
+Reviewed: 2026-07-25
 
 ## Outcome
 
-The guide now has a strong software-engineering focus, explicit Claude Code/Codex differences, recent primary-source references, practical prompts, Loop Engineering, and useful diagrams. This hardening pass closes the largest credibility gap: readers can run a deterministic lab and the repository verifies its own website and examples before deployment.
+The guide now distinguishes agent harnesses from models, routes current Claude
+5 and GPT-5.6 models by task shape, and documents long-run and refusal behavior
+instead of presenting new model names as drop-in upgrades. The content remains
+software-engineering-first, evidence-based, and explicit about Claude
+Code/Codex workflow differences.
 
 ## Scorecard
 
@@ -18,6 +22,7 @@ The guide now has a strong software-engineering focus, explicit Claude Code/Code
 | Governance | Improved | Contributing, security, issue/PR templates, CODEOWNERS, Dependabot |
 | Licensing | Owner decision required | No license selected; options documented without granting rights |
 | Measured tool comparison | Not started | Zero completed benchmark runs; scorecards are templates only |
+| Model-routing logic | Strong foundation | Current IDs, task matrix, fallback rules, and migration evaluation checklist |
 
 ## Changes completed in this pass
 
@@ -28,6 +33,9 @@ The guide now has a strong software-engineering focus, explicit Claude Code/Code
 5. Added canonical/OpenGraph metadata, a sitemap, robots policy, and a custom 404 page.
 6. Added contributor, security, ownership, issue, pull-request, and dependency-maintenance files.
 7. Reorganized the README around three engineer outcomes and made evidence status explicit.
+8. Added a dated model-selection guide for Fable 5, Opus 5, Sonnet 5, Haiku 4.5, and GPT-5.6 Sol/Terra/Luna.
+9. Separated harness selection from model selection and added client-version, effort, fallback, refusal, checkpoint, and evaluation rules.
+10. Fixed malformed duplicate closing table markup on the home page and added validation that prevents model guidance from silently regressing.
 
 ## Next professional improvements
 

@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A current, evidence-first model selection guide for software engineers using Claude Code, Codex, Claude 5, and GPT-5.6.">
+  <meta name="theme-color" content="#14213d">
+  <link rel="canonical" href="https://buicongnguyen.github.io/AI_tools/model-selection.html">
+  <meta property="og:title" content="Model Selection for AI Software Engineering">
+  <meta property="og:description" content="Route Claude 5 and GPT-5.6 models by task, risk, cost, and evidence.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://buicongnguyen.github.io/AI_tools/model-selection.html">
+  <title>Model Selection for AI Software Engineering</title>
+  <style>
+    :root { color-scheme:light; --paper:#f4f6fb; --card:#fff; --ink:#172033; --muted:#58657a; --line:#cbd4e3; --navy:#14213d; --blue:#315fce; --violet:#6c4fbb; --green:#15745c; --amber:#9b5b00; --soft:#eaf0ff; --claude:#fff0e8; --codex:#e8f7f2; --warn:#fff4d8; --shadow:0 12px 32px rgba(20,33,61,.09); }
+    :root[data-theme="dark"] { color-scheme:dark; --paper:#09111e; --card:#101d2d; --ink:#eef4ff; --muted:#b2bfd2; --line:#33435a; --navy:#07101d; --blue:#8daeff; --violet:#c1aaff; --green:#72d9b7; --amber:#ffc46b; --soft:#17294a; --claude:#39251f; --codex:#14352e; --warn:#3b2f16; --shadow:0 12px 32px rgba(0,0,0,.3); }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.62; }
+    a { color:var(--blue); }
+    .wrap { width:min(1120px,calc(100% - 32px)); margin:auto; }
+    header { color:#fff; background:radial-gradient(circle at 83% 20%,#7756c5 0,transparent 34%),linear-gradient(135deg,#14213d,#213c77); padding:42px 0 54px; }
+    .header-top { display:flex; justify-content:space-between; gap:16px; align-items:center; }
+    .eyebrow,.tag { display:inline-flex; padding:5px 10px; border-radius:999px; font-size:.78rem; font-weight:850; letter-spacing:.03em; }
+    .eyebrow { color:#fff; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.3); }
+    .tag { color:var(--blue); background:var(--soft); }
+    .theme { border:1px solid rgba(255,255,255,.4); border-radius:999px; padding:8px 12px; color:#fff; background:rgba(255,255,255,.08); font:inherit; font-weight:760; cursor:pointer; }
+    h1 { max-width:880px; margin:34px 0 14px; font-size:clamp(2.5rem,6.5vw,5.3rem); line-height:.96; letter-spacing:-.052em; }
+    h2 { margin:6px 0 12px; font-size:clamp(1.6rem,3vw,2.35rem); line-height:1.15; letter-spacing:-.025em; }
+    h3 { margin:4px 0 8px; }
+    .lede { max-width:830px; color:#e8efff; font-size:clamp(1.05rem,2vw,1.25rem); }
+    .actions,.switch { display:flex; flex-wrap:wrap; gap:9px; align-items:center; margin-top:24px; }
+    .button,.choice { display:inline-flex; align-items:center; justify-content:center; min-height:44px; border:1px solid var(--line); border-radius:10px; padding:9px 14px; color:var(--ink); background:var(--card); font:inherit; font-weight:780; text-decoration:none; cursor:pointer; }
+    .button.primary { color:#14213d; background:#e2eaff; border-color:#e2eaff; }
+    nav { position:sticky; top:0; z-index:10; border-bottom:1px solid var(--line); background:color-mix(in srgb,var(--paper) 92%,transparent); backdrop-filter:blur(12px); }
+    nav .wrap { display:flex; gap:5px; overflow-x:auto; padding-top:9px; padding-bottom:9px; }
+    nav a { flex:0 0 auto; padding:7px 10px; border-radius:8px; color:var(--muted); font-size:.87rem; font-weight:760; text-decoration:none; }
+    nav a:hover { color:var(--ink); background:var(--card); }
+    main { padding:34px 0 72px; }
+    section { scroll-margin-top:76px; }
+    .card { margin:22px 0; padding:clamp(20px,3vw,30px); border:1px solid var(--line); border-radius:18px; background:var(--card); box-shadow:var(--shadow); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(235px,1fr)); gap:14px; margin:18px 0; }
+    .mini { min-width:0; padding:17px; border:1px solid var(--line); border-radius:13px; background:var(--paper); }
+    .principle { border-left:4px solid var(--violet); padding:15px 17px; border-radius:8px; background:var(--soft); }
+    .warning { border-left:4px solid var(--amber); padding:15px 17px; border-radius:8px; background:var(--warn); }
+    .switch { margin:16px 0; padding:8px; border:1px solid var(--line); border-radius:12px; background:var(--paper); }
+    .switch b { color:var(--muted); margin-right:3px; }
+    .choice { min-height:38px; border-radius:999px; padding:7px 12px; color:var(--muted); }
+    .choice[aria-pressed="true"] { color:#fff; background:var(--blue); border-color:var(--blue); }
+    .model-card { border-top:5px solid var(--muted); }
+    .model-card.hard { border-top-color:var(--violet); }
+    .model-card.daily { border-top-color:var(--blue); }
+    .model-card.fast { border-top-color:var(--green); }
+    .model-card code { display:inline-block; overflow-wrap:anywhere; }
+    .facts { margin:10px 0 0; padding-left:20px; }
+    .facts li { margin:7px 0; }
+    .table-wrap { overflow-x:auto; margin:18px 0; }
+    table { width:100%; min-width:690px; border-collapse:collapse; background:var(--card); }
+    th,td { padding:11px 12px; border:1px solid var(--line); text-align:left; vertical-align:top; }
+    th { background:var(--paper); }
+    .flow { display:flex; align-items:center; gap:8px; overflow-x:auto; padding:12px 0; }
+    .node { flex:1 0 145px; min-height:94px; display:grid; place-items:center; padding:12px; border:2px solid var(--line); border-radius:14px; text-align:center; background:var(--paper); font-weight:800; }
+    .node.route { border-color:var(--violet); }
+    .node.verify { border-color:var(--green); }
+    .arrow { color:var(--blue); font-size:1.35rem; font-weight:900; }
+    .sequence { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; align-items:stretch; margin:18px 0; }
+    .sequence .mini { position:relative; }
+    .step-num { display:grid; width:30px; height:30px; place-items:center; margin-bottom:10px; border-radius:50%; color:#fff; background:var(--blue); font-weight:850; }
+    pre { max-width:100%; overflow:auto; padding:16px; border:1px solid var(--line); border-radius:12px; color:var(--ink); background:var(--paper); }
+    code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+    [data-view-panel][hidden] { display:none; }
+    footer { padding:26px 0 44px; color:var(--muted); border-top:1px solid var(--line); }
+    @media(max-width:760px) { .sequence { grid-template-columns:1fr; } .flow .arrow { transform:rotate(90deg); } .flow { flex-direction:column; align-items:stretch; } .node { min-width:0; } nav { max-width:100vw; overflow:hidden; } }
+    @media print { .theme,nav,.switch,.actions { display:none; } .card { box-shadow:none; } }
+  </style>
+  <link rel="stylesheet" href="assets/accessibility.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header>
+  <div class="wrap">
+    <div class="header-top">
+      <span class="eyebrow">Verified 2026-07-25 · official sources</span>
+      <button class="theme" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span aria-hidden="true" id="theme-icon">☾</span> <span id="theme-label">Dark mode</span></button>
+    </div>
+    <h1>Model Selection for AI Software Engineering</h1>
+    <p class="lede">Choose Claude Code or Codex for the harness. Choose Fable, Opus, Sonnet, Haiku, Sol, Terra, or Luna for the work. Then prove the routing policy with evaluations.</p>
+    <div class="actions">
+      <a class="button primary" href="#decision">Use the decision flow</a>
+      <a class="button" href="index.html">Return to launchpad</a>
+      <a class="button" href="MODEL_SELECTION_GUIDE.md">Read the Markdown guide</a>
+    </div>
+  </div>
+</header>
+<nav aria-label="Model guide sections">
+  <div class="wrap">
+    <a href="#mental-model">Harness vs model</a>
+    <a href="#decision">Decision flow</a>
+    <a href="#models">Models</a>
+    <a href="#cases">Cases</a>
+    <a href="#operate">Operate safely</a>
+    <a href="#prompt">Prompt</a>
+    <a href="#migrate">Migration</a>
+    <a href="#sources">Sources</a>
+  </div>
+</nav>
+<main class="wrap" id="main-content">
+  <section class="card" id="mental-model">
+    <span class="tag">First principle</span>
+    <h2>Do not confuse the harness with the model</h2>
+    <div class="grid">
+      <article class="mini"><h3>Harness</h3><p><b>Claude Code or Codex</b> controls repository context, tools, permissions, execution, memory, review, and feedback.</p></article>
+      <article class="mini"><h3>Model</h3><p><b>Claude 5 or GPT-5.6</b> supplies capability, speed, token economics, effort controls, and model-specific failure behavior.</p></article>
+      <article class="mini"><h3>Engineering proof</h3><p><b>Your evaluation set</b> decides whether the selected pair is good enough for this repository and task class.</p></article>
+    </div>
+    <p class="principle"><b>Professional rule:</b> route by task shape and measured evidence—not by the newest name or the largest model.</p>
+  </section>
+
+  <section class="card" id="decision">
+    <span class="tag">Routing flow</span>
+    <h2>Start small; escalate from evidence</h2>
+    <div class="flow" role="img" aria-label="Model routing flow from classifying the task to evaluating the result">
+      <div class="node">Classify difficulty, risk, and volume</div><div class="arrow">→</div>
+      <div class="node route">Choose the smallest credible model</div><div class="arrow">→</div>
+      <div class="node">Set effort, budget, fallback, and stop rules</div><div class="arrow">→</div>
+      <div class="node verify">Run frozen evaluations</div><div class="arrow">→</div>
+      <div class="node">Adopt, escalate, or roll back</div>
+    </div>
+    <div class="warning"><b>No benchmark claim:</b> the recommendations below are a testable starting policy based on current vendor positioning. This repository still reports zero completed comparative benchmark runs.</div>
+  </section>
+
+  <section class="card" id="models">
+    <span class="tag">Current model map</span>
+    <h2>Switch the view; keep the engineering contract</h2>
+    <div class="switch" role="group" aria-label="Choose model provider">
+      <b>Show:</b>
+      <button class="choice" type="button" data-view-choice="claude" aria-pressed="true">Claude 5</button>
+      <button class="choice" type="button" data-view-choice="openai" aria-pressed="false">GPT-5.6</button>
+    </div>
+
+    <div data-view-panel="claude">
+      <div class="grid">
+        <article class="mini model-card hard"><span class="tag">Longest horizon</span><h3>Fable 5</h3><code>claude-fable-5</code><p>For the hardest, ambiguous, multi-stage agent runs.</p><ul class="facts"><li>Long timeout and durable checkpoints</li><li>Adaptive thinking; no <code>budget_tokens</code></li><li>Typed refusal handling and a human escalation path</li></ul></article>
+        <article class="mini model-card hard"><span class="tag">Complex coding</span><h3>Opus 5</h3><code>claude-opus-5</code><p>For complex agentic coding, architecture, and difficult debugging.</p><ul class="facts"><li>Explicit scope and evidence requirements</li><li>Tune verbosity and subagent boundaries</li><li>Use a fresh reviewer for consequential work</li></ul></article>
+        <article class="mini model-card daily"><span class="tag">Daily default</span><h3>Sonnet 5</h3><code>claude-sonnet-5</code><p>For normal features, tests, review, and iterative debugging.</p><ul class="facts"><li>Best speed/intelligence balance in the current catalog</li><li>Escalate after bounded evidence-backed attempts</li></ul></article>
+        <article class="mini model-card fast"><span class="tag">Fast + bounded</span><h3>Haiku 4.5</h3><code>claude-haiku-4-5</code><p>For simple transformations and high-volume bounded work.</p><ul class="facts"><li>Use schemas and programmatic verification</li><li>Sample quality before batching</li></ul></article>
+      </div>
+      <pre tabindex="0"><code>claude
+# inside Claude Code: /model
+claude --model claude-opus-5
+claude --model claude-fable-5</code></pre>
+      <p>Aliases such as <code>opus</code> and <code>sonnet</code> can vary by provider. Pin a full model ID when reproducibility matters.</p>
+    </div>
+
+    <div data-view-panel="openai" hidden>
+      <div class="grid">
+        <article class="mini model-card hard"><span class="tag">Hardest work</span><h3>GPT-5.6 Sol</h3><code>gpt-5.6-sol</code><p>For deep repository reasoning, difficult debugging, security review, and high-complexity professional work.</p><ul class="facts"><li><code>gpt-5.6</code> currently aliases Sol</li><li>Start with the lowest effort that passes evaluations</li><li>Pin the explicit ID in reproducible examples</li></ul></article>
+        <article class="mini model-card daily"><span class="tag">Balanced</span><h3>GPT-5.6 Terra</h3><code>gpt-5.6-terra</code><p>For daily agent work where capability, latency, and cost all matter.</p><ul class="facts"><li>Prefer when Sol does not materially improve the verified result</li><li>Escalate difficult failures, not every task</li></ul></article>
+        <article class="mini model-card fast"><span class="tag">Efficient volume</span><h3>GPT-5.6 Luna</h3><code>gpt-5.6-luna</code><p>For high-volume, bounded work with strong automated checks.</p><ul class="facts"><li>Require structured outputs</li><li>Cap retries and sample output quality</li></ul></article>
+      </div>
+      <pre tabindex="0"><code>npm install -g @openai/codex@latest
+codex --model gpt-5.6-sol
+
+// Responses API
+model: "gpt-5.6-sol"
+reasoning: { effort: "medium" }</code></pre>
+      <p>Current GPT-5.6 minimums are Codex CLI 0.144.0 and Codex app 26.707.30751. Availability varies by account and surface.</p>
+    </div>
+  </section>
+
+  <section class="card" id="cases">
+    <span class="tag">Practical routing</span>
+    <h2>Software-engineering cases</h2>
+    <div class="table-wrap" tabindex="0">
+      <table>
+        <caption class="visually-hidden">Starting model and escalation rule by software engineering case</caption>
+        <thead><tr><th>Case</th><th>Claude start</th><th>OpenAI start</th><th>Escalate when</th></tr></thead>
+        <tbody>
+          <tr><td>Mechanical rename or formatting</td><td>Haiku 4.5</td><td>Luna</td><td>Validation reveals semantic ambiguity</td></tr>
+          <tr><td>Typical feature with clear tests</td><td>Sonnet 5</td><td>Terra</td><td>A clean retry with better context still fails</td></tr>
+          <tr><td>Unknown cross-service race</td><td>Opus 5</td><td>Sol</td><td>The investigation becomes unusually long or ambiguous</td></tr>
+          <tr><td>Large repository migration</td><td>Opus 5; Fable only with a long-run harness</td><td>Sol with checkpoints</td><td>Representative samples fail the frozen rubric</td></tr>
+          <tr><td>Security-sensitive review</td><td>Opus 5 plus fresh review</td><td>Sol plus fresh review</td><td>Human specialist for consequential findings</td></tr>
+          <tr><td>Bulk test generation</td><td>Haiku 4.5</td><td>Luna</td><td>Sampled quality falls below threshold</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="operate">
+    <span class="tag">Operational logic</span>
+    <h2>New capability needs stronger controls, not weaker ones</h2>
+    <div class="grid">
+      <article class="mini"><h3>Fable long run</h3><p>Define checkpoint cadence, durable state, maximum wall time, retry budget, stop conditions, and who can approve continuation.</p></article>
+      <article class="mini"><h3>Typed refusal</h3><p>For Fable 5 or Opus 5, treat HTTP 200 with <code>stop_reason: "refusal"</code> as a distinct outcome. Do not parse it as normal task output or silently retry forever.</p></article>
+      <article class="mini"><h3>Sol effort</h3><p>Record reasoning effort. Increase it only when the same frozen cases show a meaningful gain; do not pay maximum cost by habit.</p></article>
+      <article class="mini"><h3>Optional features</h3><p>Add multi-agent orchestration, programmatic tool calling, persisted reasoning, caching, or Pro mode one at a time, with privacy and regression checks.</p></article>
+    </div>
+  </section>
+
+  <section class="card" id="prompt">
+    <span class="tag">Prompt adaptation</span>
+    <h2>Keep the contract stable; change only the controls</h2>
+    <pre tabindex="0"><code>Goal:
+Fix the duplicate refresh race without changing the public API.
+
+Context:
+Read AGENTS.md or CLAUDE.md, reproduce the failure, and trace the refresh path.
+
+Constraints:
+No new dependency. Never log tokens. Limit edits to the auth client and tests.
+
+Verification:
+The old implementation must fail the regression test. The patch must pass
+concurrency, refresh-failure, secret-log, lint, and integration checks.
+
+Output:
+Changed files, root cause, commands and exit codes, evidence, assumptions,
+residual risk, and rollback note.</code></pre>
+    <div class="grid">
+      <article class="mini"><h3>For Fable</h3><p>Add checkpoint frequency, state location, wall-time budget, stop rules, and recovery behavior.</p></article>
+      <article class="mini"><h3>For Opus</h3><p>Add exact scope, desired report detail, and permission to use independent subagents only when work can be isolated.</p></article>
+      <article class="mini"><h3>For Sol</h3><p>Add reasoning effort, tool boundaries, and a response schema when software consumes the result.</p></article>
+      <article class="mini"><h3>For fast tiers</h3><p>Add narrow task boundaries, deterministic output, sampling, and a programmatic verifier.</p></article>
+    </div>
+    <p class="principle">Ask for conclusions and evidence—not private chain-of-thought. Useful evidence is tests, hypotheses, citations, diffs, commands, exit codes, and residual risks.</p>
+  </section>
+
+  <section class="card" id="migrate">
+    <span class="tag">Team adoption</span>
+    <h2>Change model policy like a production dependency</h2>
+    <div class="sequence">
+      <article class="mini"><span class="step-num">1</span><b>Freeze cases</b><p>Keep 10–20 representative successes, failures, and edge cases.</p></article>
+      <article class="mini"><span class="step-num">2</span><b>Control inputs</b><p>Hold prompt, tools, permissions, and environment constant.</p></article>
+      <article class="mini"><span class="step-num">3</span><b>Measure</b><p>Score success, corrections, time, latency, cost, safety, and evidence.</p></article>
+      <article class="mini"><span class="step-num">4</span><b>Pilot</b><p>Use reversible work with explicit fallback and monitoring.</p></article>
+      <article class="mini"><span class="step-num">5</span><b>Standardize</b><p>Update instructions and CI only after the policy passes.</p></article>
+    </div>
+  </section>
+
+  <section class="card" id="sources">
+    <span class="tag">Primary sources</span>
+    <h2>Verify model behavior at the source</h2>
+    <div class="grid">
+      <article class="mini"><h3>Anthropic model catalog</h3><p>Current positioning, IDs, context windows, and pricing.</p><a href="https://platform.claude.com/docs/en/about-claude/models/overview">Open model overview</a></article>
+      <article class="mini"><h3>Claude Code model config</h3><p>Current aliases, full names, and provider differences.</p><a href="https://code.claude.com/docs/en/model-config">Open model configuration</a></article>
+      <article class="mini"><h3>Fable 5 prompting</h3><p>Long-run behavior, adaptive thinking, boundaries, and checkpoints.</p><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5">Open Fable guide</a></article>
+      <article class="mini"><h3>OpenAI GPT-5.6 guidance</h3><p>Sol, Terra, Luna, effort, APIs, and optional features.</p><a href="https://developers.openai.com/api/docs/guides/latest-model">Open model guidance</a></article>
+      <article class="mini"><h3>GPT-5.6 Sol</h3><p>Official capabilities, context, output, pricing, and ID.</p><a href="https://developers.openai.com/api/docs/models/gpt-5.6-sol">Open Sol model page</a></article>
+      <article class="mini"><h3>Dated inventory</h3><p>All official sources and verification notes used by this repository.</p><a href="SOURCES.md">Open SOURCES.md</a></article>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">Model guidance verified 2026-07-25. Recheck live availability and official documentation before changing a production policy.</div></footer>
+<script>
+  (() => {
+    const root = document.documentElement;
+    const themeButton = document.getElementById("theme-toggle");
+    const themeLabel = document.getElementById("theme-label");
+    const themeIcon = document.getElementById("theme-icon");
+    function applyTheme(theme) {
+      const dark = theme === "dark";
+      root.dataset.theme = theme;
+      themeButton.setAttribute("aria-pressed", String(dark));
+      themeButton.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+      themeLabel.textContent = dark ? "Light mode" : "Dark mode";
+      themeIcon.textContent = dark ? "☀" : "☾";
+    }
+    applyTheme(localStorage.getItem("ai-tools-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+    themeButton.addEventListener("click", () => {
+      const next = root.dataset.theme === "dark" ? "light" : "dark";
+      localStorage.setItem("ai-tools-theme", next);
+      applyTheme(next);
+    });
+
+    const choices = [...document.querySelectorAll("[data-view-choice]")];
+    const panels = [...document.querySelectorAll("[data-view-panel]")];
+    choices.forEach((choice) => choice.addEventListener("click", () => {
+      const view = choice.dataset.viewChoice;
+      choices.forEach((item) => item.setAttribute("aria-pressed", String(item === choice)));
+      panels.forEach((panel) => { panel.hidden = panel.dataset.viewPanel !== view; });
+    }));
+  })();
+</script>
+</body>
+</html>

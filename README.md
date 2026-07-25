@@ -2,7 +2,7 @@
 
 [![Deploy GitHub Pages](https://github.com/buicongnguyen/AI_tools/actions/workflows/pages.yml/badge.svg)](https://github.com/buicongnguyen/AI_tools/actions/workflows/pages.yml)
 
-Last verified: 2026-07-18
+Last verified: 2026-07-25
 
 An evidence-first field guide for software engineers using Claude Code and Codex to research, plan, implement, debug, test, review, and deploy real work. It also covers prompt design, agent harnesses, Loop Engineering, and engineering-specific ChatGPT/GPT-5.6 workflows.
 
@@ -13,6 +13,7 @@ An evidence-first field guide for software engineers using Claude Code and Codex
 | Goal | Start here | Then do this |
 |---|---|---|
 | Ship a real task | [`index.html`](index.html) | Copy [`templates/PROFESSIONAL_TASK_BRIEF.md`](templates/PROFESSIONAL_TASK_BRIEF.md), define acceptance evidence, then use the Claude/Codex path. |
+| Choose a current model | [`model-selection.html`](model-selection.html) | Route by task difficulty and evidence; record a fallback and evaluation result. |
 | Build professional habits | [`professional-ai-engineering.html`](professional-ai-engineering.html) | Follow the six-week curriculum and record outcomes in the scorecard. |
 | Practice on realistic failures | [`software-engineering-cases.html`](software-engineering-cases.html) | Run the executable [token-refresh race lab](labs/auth-refresh-race/README.md), then attempt the other five cases. |
 
@@ -61,11 +62,12 @@ The suite checks required artifacts, internal links and anchors, HTML, CSV schem
 
 ## Evidence status
 
-The repository currently publishes a protocol and blank scorecards, not comparative performance results. As of 2026-07-18 there are **zero completed benchmark runs**. Follow [`MEASUREMENT_PROTOCOL.md`](MEASUREMENT_PROTOCOL.md) before making claims about quality or speed.
+The repository currently publishes a protocol and blank scorecards, not comparative performance results. As of 2026-07-25 there are **zero completed benchmark runs**. Follow [`MEASUREMENT_PROTOCOL.md`](MEASUREMENT_PROTOCOL.md) before making claims about quality or speed.
 
 ## File map
 
 - [`AI_AGENT_PLAYBOOK.md`](AI_AGENT_PLAYBOOK.md) — commands, workflows, prompts, and checklists.
+- [`MODEL_SELECTION_GUIDE.md`](MODEL_SELECTION_GUIDE.md) / [`model-selection.html`](model-selection.html) — current Claude 5 and GPT-5.6 routing, failure behavior, and migration checks.
 - [`PROMPT_LIBRARY.md`](PROMPT_LIBRARY.md) — copy-ready software and design-system prompts.
 - [`AI_HARNESS_GUIDE.md`](AI_HARNESS_GUIDE.md) — context, tools, permissions, memory, verification, and observability.
 - [`loop-engineering.html`](loop-engineering.html) — safe, convergent, evaluated agent loops.
