@@ -1,6 +1,6 @@
 # Claude Code, Codex, ChatGPT, and GPT-5.6 Playbook
 
-Last verified: 2026-07-16
+Last verified: 2026-07-25
 
 ## Mission
 
@@ -26,14 +26,30 @@ physical safety, security, evidence quality, and production or lab approval.
 | Build an application using an OpenAI model | Responses API with GPT-5.6 | Version-controlled app prompts/evals |
 | Repeated unattended repository task | CLI non-interactive mode or CI | Instruction file + locked permissions + evals |
 
-GPT-5.6 is a model family, not a replacement name for ChatGPT or Codex. Current official OpenAI guidance lists:
+The product is the harness; the model is one component inside it. Claude Code is
+not Opus or Fable, and Codex is not GPT-5.6. Select the product for repository
+access, tools, permissions, and workflow. Select a model for task difficulty,
+latency, cost, and failure behavior.
 
-- `gpt-5.6` / `gpt-5.6-sol`: highest capability for complex professional work.
+Current Claude guidance lists:
+
+- `claude-fable-5`: hardest long-running and ambiguous agent work; use durable
+  checkpoints, long timeouts, and explicit stop conditions.
+- `claude-opus-5`: complex agentic coding and difficult professional work.
+- `claude-sonnet-5`: balanced daily coding where speed and capability matter.
+- `claude-haiku-4-5`: fast, bounded, high-volume work.
+
+Current OpenAI guidance lists:
+
+- `gpt-5.6-sol`: highest capability for complex professional work.
 - `gpt-5.6-terra`: balance capability and cost.
 - `gpt-5.6-luna`: cost-sensitive, high-volume work.
-- `chat-latest`: tracks ChatGPT's latest instant model; OpenAI recommends GPT-5.6 for production API applications.
+- `gpt-5.6`: an alias that currently points to Sol.
 
-Model availability can vary by account and surface. Check the live model selector or official model page before hard-coding a model ID.
+Model availability can vary by account, surface, and cloud provider. Check the
+live model selector and official model page. Pin the full ID and record it with
+the evaluation evidence when reproducibility matters. See
+[`MODEL_SELECTION_GUIDE.md`](MODEL_SELECTION_GUIDE.md) for the decision matrix.
 
 ## 2. Install and initialize on Windows
 
@@ -74,12 +90,16 @@ Inside a repository, start Claude and run:
 
 Then edit the generated `CLAUDE.md`; keep it short, specific, and current. On Windows, Git for Windows is recommended, although current Claude Code can use PowerShell when Git Bash is unavailable.
 
+Use `/model` to inspect available models. Anthropic API aliases currently map
+`opus` to Opus 5 and `sonnet` to Sonnet 5, but provider mappings can differ. Pin
+`claude-opus-5` or `claude-fable-5` only when the task and evaluation justify it.
+
 ### Codex CLI
 
 Install and sign in:
 
 ```powershell
-npm install -g @openai/codex
+npm install -g @openai/codex@latest
 codex
 ```
 
@@ -99,6 +119,10 @@ codex exec "Read AGENTS.md, run the smallest relevant test suite, and report evi
 ```
 
 Authentication, available models, and features vary by plan and environment; follow the login flow shown by the installed CLI.
+
+GPT-5.6 requires a current Codex client. OpenAI's current minimums are CLI
+0.144.0 and app 26.707.30751. Use the model selector or
+`codex --model gpt-5.6-sol` when an explicit model is required.
 
 ### ChatGPT
 
@@ -120,14 +144,16 @@ import OpenAI from "openai";
 
 const client = new OpenAI();
 const response = await client.responses.create({
-  model: "gpt-5.6",
+  model: "gpt-5.6-sol",
+  reasoning: { effort: "medium" },
   input: "Evaluate this product idea using evidence, assumptions, risks, and a test plan."
 });
 
 console.log(response.output_text);
 ```
 
-For production, pin a documented snapshot when reproducibility is more important than automatically receiving model updates.
+For production, pin the documented model ID, store the effort and tool
+configuration, and rerun the frozen evaluation set before changing any of them.
 
 ## 3. Initialize every project
 
@@ -487,6 +513,9 @@ The second prompt costs more initially but reduces correction turns because the 
 
 ### Claude Code
 
+- Route normal coding to Sonnet 5, complex agentic coding to Opus 5, and only
+  long-horizon unusually difficult work to Fable 5. Fable requires checkpoints,
+  durable progress, bounded retries, and refusal-aware handling.
 - Run `/init`, then prune `CLAUDE.md`; keep only facts that prevent repeat mistakes.
 - Use Plan Mode for uncertain or multi-file changes, not routine edits.
 - Use CLI tools such as `gh`, cloud CLIs, and observability CLIs because structured command output is context-efficient.
@@ -500,6 +529,9 @@ The second prompt costs more initially but reduces correction turns because the 
 
 ### Codex
 
+- Route daily balanced work to GPT-5.6 Terra, difficult professional work to
+  GPT-5.6 Sol, and bounded high-volume tasks to GPT-5.6 Luna. Confirm with a
+  frozen evaluation set rather than model prestige.
 - Put build, lint, test, architecture, and completion commands in concise `AGENTS.md`.
 - Use separate tasks/worktrees for independent parallel work.
 - Assign bounded jobs: exploration, implementation, tests, review, or research.
@@ -518,7 +550,7 @@ OpenAI’s 2026 Codex app guidance emphasizes parallel isolated agents, skills, 
 - Use Projects or durable project files for related work rather than re-explaining the whole project.
 - Ask for web search and direct citations whenever facts may have changed.
 - Request a claim/evidence table for research-heavy work.
-- Choose a GPT-5.6 tier according to the work: Sol for hardest reasoning, Terra for balanced workloads, Luna for high-volume cost sensitivity.
+- Choose a GPT-5.6 tier according to the work: Sol for hardest reasoning, Terra for balanced workloads, Luna for high-volume cost sensitivity. Use the explicit `gpt-5.6-sol` ID in reproducible examples; `gpt-5.6` currently aliases it.
 - For API applications, freeze test cases and compare quality, latency, and cost before switching models or prompts.
 - Use structured outputs when another program will consume the result.
 

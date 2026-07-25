@@ -3,6 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 const pages = [
   ["/index.html", "AI Engineering Launchpad"],
+  ["/model-selection.html", "Model Selection for AI Software Engineering"],
   ["/loop-engineering.html", "Loop Engineering"],
   ["/professional-ai-engineering.html", "Professional Software Engineering with Claude Code + Codex"],
   ["/software-engineering-cases.html", "Practical Software Engineering with Claude Code + Codex"],
@@ -53,7 +54,15 @@ test("theme controls update the document theme", async ({ page }) => {
   expect(after).not.toBe(before);
 });
 
-for (const [url] of pages.slice(0, 4)) {
+test("model guide switches between Claude and OpenAI guidance", async ({ page }) => {
+  await page.goto("/model-selection.html");
+  await expect(page.locator('[data-view-panel="claude"]')).toBeVisible();
+  await page.locator('[data-view-choice="openai"]').click();
+  await expect(page.locator('[data-view-panel="openai"]')).toBeVisible();
+  await expect(page.locator('[data-view-panel="claude"]')).toBeHidden();
+});
+
+for (const [url] of pages.slice(0, 5)) {
   test(`${url} has no horizontal overflow at mobile width`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(url);
