@@ -2,7 +2,7 @@
 
 [![Deploy GitHub Pages](https://github.com/buicongnguyen/AI_tools/actions/workflows/pages.yml/badge.svg)](https://github.com/buicongnguyen/AI_tools/actions/workflows/pages.yml)
 
-Last verified: 2026-07-25
+Last verified: 2026-07-26
 
 An evidence-first field guide for software engineers using Claude Code and Codex to research, plan, implement, debug, test, review, and deploy real work. It also covers prompt design, agent harnesses, Loop Engineering, and engineering-specific ChatGPT/GPT-5.6 workflows.
 
@@ -62,7 +62,7 @@ The suite checks required artifacts, internal links and anchors, HTML, CSV schem
 
 ## Evidence status
 
-The repository currently publishes a protocol and blank scorecards, not comparative performance results. As of 2026-07-25 there are **zero completed benchmark runs**. Follow [`MEASUREMENT_PROTOCOL.md`](MEASUREMENT_PROTOCOL.md) before making claims about quality or speed.
+The repository currently publishes a protocol and blank scorecards, not comparative performance results. As of 2026-07-26 there are **zero completed benchmark runs**. Follow [`MEASUREMENT_PROTOCOL.md`](MEASUREMENT_PROTOCOL.md) before making claims about quality or speed.
 
 ## File map
 

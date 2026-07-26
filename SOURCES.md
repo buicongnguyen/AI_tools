@@ -1,6 +1,6 @@
 # Official Sources
 
-Verified 2026-07-25. Product documentation changes frequently; recheck before installation, model selection, automation, or deployment.
+Verified 2026-07-26. Product documentation changes frequently; recheck before installation, model selection, automation, or deployment.
 
 ## Anthropic / Claude Code
 
@@ -20,7 +20,8 @@ Verified 2026-07-25. Product documentation changes frequently; recheck before in
 - [How Claude Code works](https://code.claude.com/docs/en/how-claude-code-works)
 - [Claude Code worktrees](https://code.claude.com/docs/en/worktrees)
 - [Claude Code subagents](https://code.claude.com/docs/en/sub-agents)
-- [Claude model overview: Fable 5, Opus 5, Sonnet 5, and Haiku 4.5](https://platform.claude.com/docs/en/about-claude/models/overview)
+- [Claude model overview and availability](https://platform.claude.com/docs/en/about-claude/models/overview)
+- [Claude model lifecycle and deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations)
 - [Claude Code model configuration and aliases](https://code.claude.com/docs/en/model-config)
 - [Prompting Claude Fable 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5)
 - [Prompting Claude Opus 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5)
@@ -83,10 +84,10 @@ harness, scheduling, sandboxing, and verification sources.
 ## Verification notes
 
 - OpenAI's current model catalog lists GPT-5.6 Sol, Terra, and Luna; `gpt-5.6` is the Sol alias. Current Codex minimums for GPT-5.6 are CLI 0.144.0 and app 26.707.30751.
-- Anthropic's current catalog lists Claude Fable 5, Opus 5, Sonnet 5, and Haiku 4.5. Fable is positioned for the hardest long-running agent tasks; Opus is positioned for complex agentic coding.
+- The primary guide follows the Claude 5 models visible in the user's active surface: Fable, Opus, and Sonnet. Anthropic's API catalog and individual product/provider surfaces can expose different model sets, so `/model` and organization policy remain the operational source of truth.
 - Fable uses adaptive thinking and does not accept `budget_tokens`. Fable and Opus can return a typed refusal outcome that applications must handle.
 - Anthropic's current Windows setup includes WinGet and npm installation. The current npm package documentation states Node.js 22+.
 - Search-engine snippets can lag or conflict with live documentation. The playbook uses the live official pages opened on the verification date.
 - Video advice is treated as demonstration material. Current commands and security behavior are verified against written official documentation.
-- Recent-source pass completed 2026-07-25, including current Claude Code/Codex models, professional workflows, agent-loop, routines, scheduling, safety, and Loop Engineering material.
+- Recent-source pass completed 2026-07-26, including current Claude Code/Codex models, professional workflows, agent-loop, routines, scheduling, safety, and Loop Engineering material.
 - The Loop Engineering state model, verifier ladder, convergence rules, threat model, scorecard, and templates are an engineering synthesis of these sources, not a vendor-defined standard.

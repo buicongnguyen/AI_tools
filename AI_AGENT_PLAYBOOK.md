@@ -1,6 +1,6 @@
 # Claude Code, Codex, ChatGPT, and GPT-5.6 Playbook
 
-Last verified: 2026-07-25
+Last verified: 2026-07-26
 
 ## Mission
 
@@ -37,7 +37,6 @@ Current Claude guidance lists:
   checkpoints, long timeouts, and explicit stop conditions.
 - `claude-opus-5`: complex agentic coding and difficult professional work.
 - `claude-sonnet-5`: balanced daily coding where speed and capability matter.
-- `claude-haiku-4-5`: fast, bounded, high-volume work.
 
 Current OpenAI guidance lists:
 
@@ -513,7 +512,7 @@ The second prompt costs more initially but reduces correction turns because the 
 
 ### Claude Code
 
-- Route normal coding to Sonnet 5, complex agentic coding to Opus 5, and only
+- Route normal and bounded fast coding to Sonnet 5, complex agentic coding to Opus 5, and only
   long-horizon unusually difficult work to Fable 5. Fable requires checkpoints,
   durable progress, bounded retries, and refusal-aware handling.
 - Run `/init`, then prune `CLAUDE.md`; keep only facts that prevent repeat mistakes.

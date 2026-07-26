@@ -114,7 +114,6 @@ for (const modelId of [
   "claude-fable-5",
   "claude-opus-5",
   "claude-sonnet-5",
-  "claude-haiku-4-5",
   "gpt-5.6-sol",
   "gpt-5.6-terra",
   "gpt-5.6-luna"
@@ -124,8 +123,17 @@ for (const modelId of [
 for (const requiredRule of ["budget_tokens", "stop_reason", "frozen evaluation set", "smallest credible"]) {
   if (!modelGuide.includes(requiredRule)) fail(`MODEL_SELECTION_GUIDE.md: missing routing guardrail "${requiredRule}"`);
 }
-if (!sources.startsWith("# Official Sources\n\nVerified 2026-07-25.")) {
-  fail("SOURCES.md: model guidance has not been verified for the current content pass (2026-07-25)");
+for (const [file, text] of [
+  ["MODEL_SELECTION_GUIDE.md", modelGuide],
+  ["model-selection.html", fs.readFileSync(path.join(root, "model-selection.html"), "utf8")],
+  ["index.html", fs.readFileSync(path.join(root, "index.html"), "utf8")]
+]) {
+  if (/haiku\s*4[.-]5|claude-haiku-4-5/i.test(text)) {
+    fail(`${file}: removed model is still presented in the primary routing guide`);
+  }
+}
+if (!/^# Official Sources\r?\n\r?\nVerified 2026-07-26\./.test(sources)) {
+  fail("SOURCES.md: model guidance has not been verified for the current content pass (2026-07-26)");
 }
 
 if (failures.length) {

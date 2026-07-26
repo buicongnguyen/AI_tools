@@ -1,6 +1,6 @@
 # Professional Software Engineering with Claude Code + Codex
 
-Last verified: 2026-07-25
+Last verified: 2026-07-26
 
 This software-engineering-first guide turns AI-tool knowledge into a repeatable practice for implementation, debugging, testing, review, migration, and deployment. The target is not “generate more code.” The target is faster verified results with explicit constraints, reproducible evidence, controlled risk, and lessons that improve the next task.
 
@@ -94,7 +94,7 @@ When switching tools, translate the interface—not the quality bar. Goal, const
 
 | Task class | Claude Code starting point | Codex/OpenAI starting point |
 |---|---|---|
-| Fast, bounded, high-volume | Haiku 4.5 | GPT-5.6 Luna |
+| Fast, bounded, high-volume | Sonnet 5 with bounded effort and automated checks | GPT-5.6 Luna |
 | Daily feature, test, or review | Sonnet 5 | GPT-5.6 Terra |
 | Complex multi-file or high-stakes work | Opus 5 | GPT-5.6 Sol |
 | Unusually hard long-horizon agent work | Fable 5 with checkpoints | GPT-5.6 Sol with checkpoints |

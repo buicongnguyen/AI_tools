@@ -1,6 +1,6 @@
 # Content and repository review
 
-Reviewed: 2026-07-25
+Reviewed: 2026-07-26
 
 ## Outcome
 
@@ -33,9 +33,10 @@ Code/Codex workflow differences.
 5. Added canonical/OpenGraph metadata, a sitemap, robots policy, and a custom 404 page.
 6. Added contributor, security, ownership, issue, pull-request, and dependency-maintenance files.
 7. Reorganized the README around three engineer outcomes and made evidence status explicit.
-8. Added a dated model-selection guide for Fable 5, Opus 5, Sonnet 5, Haiku 4.5, and GPT-5.6 Sol/Terra/Luna.
+8. Added a dated model-selection guide for Fable 5, Opus 5, Sonnet 5, and GPT-5.6 Sol/Terra/Luna.
 9. Separated harness selection from model selection and added client-version, effort, fallback, refusal, checkpoint, and evaluation rules.
 10. Fixed malformed duplicate closing table markup on the home page and added validation that prevents model guidance from silently regressing.
+11. Removed Haiku 4.5 from the primary Claude 5 routing policy after it disappeared from the user's active surface; small Claude tasks now route to Sonnet 5 with bounded effort and automated checks.
 
 ## Next professional improvements
 
