@@ -4,7 +4,7 @@ This project teaches measured AI-assisted engineering. It does not claim that on
 
 ## Current evidence status
 
-As of 2026-07-25, this repository publishes the protocol and reusable scorecards, but **zero completed benchmark runs**. Examples in the guide illustrate methods; they are not performance claims.
+As of 2026-07-26, this repository publishes the protocol and reusable scorecards, but **zero completed benchmark runs**. Examples in the guide illustrate methods; they are not performance claims.
 
 ## Run a fair comparison
 

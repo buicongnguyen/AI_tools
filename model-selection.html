@@ -80,11 +80,11 @@
 <header>
   <div class="wrap">
     <div class="header-top">
-      <span class="eyebrow">Verified 2026-07-25 · official sources</span>
+      <span class="eyebrow">Verified 2026-07-26 · official sources</span>
       <button class="theme" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span aria-hidden="true" id="theme-icon">☾</span> <span id="theme-label">Dark mode</span></button>
     </div>
     <h1>Model Selection for AI Software Engineering</h1>
-    <p class="lede">Choose Claude Code or Codex for the harness. Choose Fable, Opus, Sonnet, Haiku, Sol, Terra, or Luna for the work. Then prove the routing policy with evaluations.</p>
+    <p class="lede">Choose Claude Code or Codex for the harness. Choose Fable, Opus, Sonnet, Sol, Terra, or Luna for the work. Then prove the routing policy with evaluations.</p>
     <div class="actions">
       <a class="button primary" href="#decision">Use the decision flow</a>
       <a class="button" href="index.html">Return to launchpad</a>
@@ -143,7 +143,6 @@
         <article class="mini model-card hard"><span class="tag">Longest horizon</span><h3>Fable 5</h3><code>claude-fable-5</code><p>For the hardest, ambiguous, multi-stage agent runs.</p><ul class="facts"><li>Long timeout and durable checkpoints</li><li>Adaptive thinking; no <code>budget_tokens</code></li><li>Typed refusal handling and a human escalation path</li></ul></article>
         <article class="mini model-card hard"><span class="tag">Complex coding</span><h3>Opus 5</h3><code>claude-opus-5</code><p>For complex agentic coding, architecture, and difficult debugging.</p><ul class="facts"><li>Explicit scope and evidence requirements</li><li>Tune verbosity and subagent boundaries</li><li>Use a fresh reviewer for consequential work</li></ul></article>
         <article class="mini model-card daily"><span class="tag">Daily default</span><h3>Sonnet 5</h3><code>claude-sonnet-5</code><p>For normal features, tests, review, and iterative debugging.</p><ul class="facts"><li>Best speed/intelligence balance in the current catalog</li><li>Escalate after bounded evidence-backed attempts</li></ul></article>
-        <article class="mini model-card fast"><span class="tag">Fast + bounded</span><h3>Haiku 4.5</h3><code>claude-haiku-4-5</code><p>For simple transformations and high-volume bounded work.</p><ul class="facts"><li>Use schemas and programmatic verification</li><li>Sample quality before batching</li></ul></article>
       </div>
       <pre tabindex="0"><code>claude
 # inside Claude Code: /model
@@ -176,12 +175,12 @@ reasoning: { effort: "medium" }</code></pre>
         <caption class="visually-hidden">Starting model and escalation rule by software engineering case</caption>
         <thead><tr><th>Case</th><th>Claude start</th><th>OpenAI start</th><th>Escalate when</th></tr></thead>
         <tbody>
-          <tr><td>Mechanical rename or formatting</td><td>Haiku 4.5</td><td>Luna</td><td>Validation reveals semantic ambiguity</td></tr>
+          <tr><td>Mechanical rename or formatting</td><td>Sonnet 5 with bounded effort</td><td>Luna</td><td>Validation reveals semantic ambiguity</td></tr>
           <tr><td>Typical feature with clear tests</td><td>Sonnet 5</td><td>Terra</td><td>A clean retry with better context still fails</td></tr>
           <tr><td>Unknown cross-service race</td><td>Opus 5</td><td>Sol</td><td>The investigation becomes unusually long or ambiguous</td></tr>
           <tr><td>Large repository migration</td><td>Opus 5; Fable only with a long-run harness</td><td>Sol with checkpoints</td><td>Representative samples fail the frozen rubric</td></tr>
           <tr><td>Security-sensitive review</td><td>Opus 5 plus fresh review</td><td>Sol plus fresh review</td><td>Human specialist for consequential findings</td></tr>
-          <tr><td>Bulk test generation</td><td>Haiku 4.5</td><td>Luna</td><td>Sampled quality falls below threshold</td></tr>
+          <tr><td>Bulk test generation</td><td>Sonnet 5 with bounded effort</td><td>Luna</td><td>Sampled quality falls below threshold</td></tr>
         </tbody>
       </table>
     </div>
@@ -221,7 +220,7 @@ residual risk, and rollback note.</code></pre>
       <article class="mini"><h3>For Fable</h3><p>Add checkpoint frequency, state location, wall-time budget, stop rules, and recovery behavior.</p></article>
       <article class="mini"><h3>For Opus</h3><p>Add exact scope, desired report detail, and permission to use independent subagents only when work can be isolated.</p></article>
       <article class="mini"><h3>For Sol</h3><p>Add reasoning effort, tool boundaries, and a response schema when software consumes the result.</p></article>
-      <article class="mini"><h3>For fast tiers</h3><p>Add narrow task boundaries, deterministic output, sampling, and a programmatic verifier.</p></article>
+      <article class="mini"><h3>For bounded tasks</h3><p>Use Sonnet 5 with narrow boundaries, controlled effort, deterministic output, sampling, and a programmatic verifier.</p></article>
     </div>
     <p class="principle">Ask for conclusions and evidence—not private chain-of-thought. Useful evidence is tests, hypotheses, citations, diffs, commands, exit codes, and residual risks.</p>
   </section>
@@ -251,7 +250,7 @@ residual risk, and rollback note.</code></pre>
     </div>
   </section>
 </main>
-<footer><div class="wrap">Model guidance verified 2026-07-25. Recheck live availability and official documentation before changing a production policy.</div></footer>
+<footer><div class="wrap">Model guidance verified 2026-07-26. Recheck live availability and official documentation before changing a production policy.</div></footer>
 <script>
   (() => {
     const root = document.documentElement;

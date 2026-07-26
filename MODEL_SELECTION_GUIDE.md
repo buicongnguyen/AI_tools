@@ -1,9 +1,9 @@
 # Model Selection for Software Engineering
 
-Last verified: 2026-07-25
+Last verified: 2026-07-26
 
 Claude Code and Codex are **agent harnesses**: they manage repository context,
-tools, permissions, execution, and feedback. Claude Fable/Opus/Sonnet/Haiku and
+tools, permissions, execution, and feedback. Claude Fable/Opus/Sonnet and
 GPT-5.6 Sol/Terra/Luna are **models** that run inside a product or API. Select
 the harness for the environment and controls; select the model for task
 difficulty, latency, cost, and failure behavior.
@@ -20,7 +20,7 @@ flowchart TD
     F -- Yes --> G[Opus 5 or GPT-5.6 Sol]
     F -- No --> H{Daily implementation and review?}
     H -- Yes --> I[Sonnet 5 or GPT-5.6 Terra]
-    H -- No --> J[Haiku 4.5 or GPT-5.6 Luna]
+    H -- No --> J[Sonnet 5 at bounded effort or GPT-5.6 Luna]
     D --> K[Run the frozen evaluation set]
     E --> K
     G --> K
@@ -39,7 +39,6 @@ permissions, environment, and scoring rubric.
 | `claude-fable-5` | Hardest long-running, ambiguous, multi-stage agent work | Use long timeouts, progress checkpoints, durable state, and explicit stop conditions. Fable uses adaptive thinking; do not send `budget_tokens`. |
 | `claude-opus-5` | Complex agentic coding, architecture, difficult debugging, and enterprise workflows | A strong default for high-complexity coding. Tune scope, output verbosity, subagent use, and evidence requirements instead of requesting hidden reasoning. |
 | `claude-sonnet-5` | Daily coding where speed and capability both matter | Use for normal feature work, tests, review, and iterative debugging; escalate only when evidence shows it is insufficient. |
-| `claude-haiku-4-5` | Fast, bounded, high-volume classification or simple transformations | Keep scope narrow and verify outputs programmatically. |
 
 In Claude Code, inspect the available models with `/model`. The aliases
 `opus` and `sonnet` currently map to Opus 5 and Sonnet 5 on the Anthropic API,
@@ -54,6 +53,12 @@ claude --model claude-fable-5
 Only choose Fable when the account/provider exposes it and the task benefits
 from long-horizon persistence. It is not a blanket replacement for Opus or
 Sonnet.
+
+This guide intentionally routes current Claude work through the Claude 5
+families shown in the user's active surface. For small tasks, use Sonnet 5 with
+bounded effort, a narrow scope, and programmatic checks rather than assuming a
+separate fast-tier model is available. Provider and organization allowlists can
+change what `/model` displays.
 
 ### Fable refusal and recovery path
 
@@ -109,12 +114,12 @@ console.log(response.output_text);
 
 | Software-engineering case | Start here | Escalate when |
 |---|---|---|
-| Rename, formatting, mechanical migration | Haiku 4.5 or Luna | Validation finds semantic ambiguity |
+| Rename, formatting, mechanical migration | Sonnet 5 at bounded effort or Luna | Validation finds semantic ambiguity |
 | Typical feature with clear tests | Sonnet 5 or Terra | Repeated failures survive a clean retry with better context |
 | Unknown cross-service race | Opus 5 or Sol | The investigation becomes unusually long-horizon or ambiguous |
 | Large autonomous repository migration | Opus 5 or Sol with checkpoints | Use Fable only when the longer run and recovery design are justified |
 | Security-sensitive review | Opus 5 or Sol, fresh reviewer context | Human specialist for consequential findings and release approval |
-| Bulk classification or test generation | Haiku 4.5 or Luna | Sampled quality falls below the frozen threshold |
+| Bulk classification or test generation | Sonnet 5 at bounded effort or Luna | Sampled quality falls below the frozen threshold |
 
 Never route by “newest” or “most powerful” alone. A professional decision
 records:
@@ -159,7 +164,7 @@ Then add only model-specific controls:
   schema when programmatic consumption matters.
 - **Terra/Sonnet:** a clear escalation rule after a bounded number of
   evidence-backed attempts.
-- **Luna/Haiku:** narrow task shape, deterministic schema, sampling plan, and
+- **Luna/bounded Sonnet:** narrow task shape, deterministic schema, sampling plan, and
   programmatic verifier.
 
 Ask for conclusions and evidence, not private chain-of-thought. Useful outputs
