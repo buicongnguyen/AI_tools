@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hướng dẫn thực hành chuyên nghiệp dựa trên bằng chứng cho kỹ thuật phần mềm với Claude Code và Codex.">
+  <link rel="canonical" href="https://buicongnguyen.github.io/AI_tools/professional-practice-guide-vi.html">
+  <meta property="og:title" content="Kỹ thuật phần mềm chuyên nghiệp với Claude Code và Codex">
+  <meta property="og:description" content="Hướng dẫn thực hành chuyên nghiệp dựa trên bằng chứng cho kỹ thuật phần mềm với Claude Code và Codex.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://buicongnguyen.github.io/AI_tools/professional-practice-guide-vi.html">
+  <meta property="og:locale" content="vi_VN">
+  <title>Kỹ thuật phần mềm chuyên nghiệp với Claude Code và Codex</title>
+  <link rel="stylesheet" href="assets/accessibility.css">
+  <link rel="stylesheet" href="assets/professional-guide.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="guide-hero">
+    <div class="guide-wrap">
+      <nav class="guide-actions" aria-label="Language and guide links">
+        <a class="pill active" href="professional-practice-guide-vi.html" aria-current="page">Markdown tiếng Việt</a>
+        <a class="pill" href="professional-practice-guide-en.html">English</a>
+        <a class="pill" href="professional-ai-engineering.html">Hướng dẫn tương tác</a>
+        <button class="pill theme-toggle" id="theme-toggle" type="button" aria-pressed="false">◐ Theme</button>
+      </nav>
+      <p class="eyebrow">Verified 2026-08-09 · Evidence-first practice</p>
+      <h1>Kỹ thuật phần mềm chuyên nghiệp với Claude Code và Codex</h1>
+      <p>Hướng dẫn thực hành chuyên nghiệp dựa trên bằng chứng cho kỹ thuật phần mềm với Claude Code và Codex.</p>
+    </div>
+  </header>
+  <div class="guide-layout guide-wrap">
+    <aside class="toc" aria-label="Nội dung trang">
+      <strong>Nội dung trang</strong>
+      <a class="toc-level-2" href="#nhung-iem-a-uoc-cai-thien-sau-khi-kiem-chung">Những điểm đã được cải thiện sau khi kiểm chứng</a>
+<a class="toc-level-2" href="#chuan-lam-viec-chuyen-nghiep">Chuẩn làm việc chuyên nghiệp</a>
+<a class="toc-level-2" href="#thang-truong-thanh-dua-tren-bang-chung">Thang trưởng thành dựa trên bằng chứng</a>
+<a class="toc-level-2" href="#vong-lap-ky-thuat-co-kiem-soat-rui-ro">Vòng lặp kỹ thuật có kiểm soát rủi ro</a>
+<a class="toc-level-3" href="#section-1-xac-inh-hop-ong-nhiem-vu">1. Xác định hợp đồng nhiệm vụ</a>
+<a class="toc-level-3" href="#section-2-khao-sat-truoc-khi-chinh-sua">2. Khảo sát trước khi chỉnh sửa</a>
+<a class="toc-level-3" href="#section-3-tai-tao-loi-hoac-mo-hinh-hoa-thay-oi">3. Tái tạo lỗi hoặc mô hình hóa thay đổi</a>
+<a class="toc-level-3" href="#section-4-thuc-hien-thay-oi-nho-nhat-co-the-bao-ve-uoc">4. Thực hiện thay đổi nhỏ nhất có thể bảo vệ được</a>
+<a class="toc-level-3" href="#section-5-kiem-chung-theo-tang">5. Kiểm chứng theo tầng</a>
+<a class="toc-level-3" href="#section-6-ra-soat-oc-lap">6. Rà soát độc lập</a>
+<a class="toc-level-3" href="#section-7-phat-hanh-quan-sat-va-hoc">7. Phát hành, quan sát và học</a>
+<a class="toc-level-2" href="#ban-o-tinh-nang-a-kiem-chung">Bản đồ tính năng đã kiểm chứng</a>
+<a class="toc-level-2" href="#chon-che-o-theo-rui-ro">Chọn chế độ theo rủi ro</a>
+<a class="toc-level-2" href="#muoi-ky-nang-can-luyen-co-chu-ich">Mười kỹ năng cần luyện có chủ đích</a>
+<a class="toc-level-2" href="#chuong-trinh-luyen-tap-sau-tuan">Chương trình luyện tập sáu tuần</a>
+<a class="toc-level-2" href="#bang-o-luong">Bảng đo lường</a>
+<a class="toc-level-2" href="#prompt-trien-khai-tai-su-dung">Prompt triển khai tái sử dụng</a>
+<a class="toc-level-2" href="#prompt-ra-soat-tai-su-dung">Prompt rà soát tái sử dụng</a>
+<a class="toc-level-2" href="#checklist-hoan-thanh">Checklist hoàn thành</a>
+<a class="toc-level-2" href="#nguon-co-tham-quyen">Nguồn có thẩm quyền</a>
+<a class="toc-level-3" href="#openai-codex">OpenAI / Codex</a>
+<a class="toc-level-3" href="#anthropic-claude-code">Anthropic / Claude Code</a>
+<a class="toc-level-3" href="#kiem-soat-ky-thuat">Kiểm soát kỹ thuật</a>
+    </aside>
+    <main id="main-content" class="guide-content">
+      <p><strong>Ngôn ngữ:</strong> Tiếng Việt <strong>Bản tiếng Anh đã kiểm chứng:</strong> <a href="PROFESSIONAL_PRACTICE_GUIDE.md"><code>PROFESSIONAL_PRACTICE_GUIDE.md</code></a> <strong>Kiểm chứng lần cuối:</strong> 2026-08-09</p>
+<p>Tài liệu này biến các công cụ lập trình AI thành một quy trình kỹ thuật có thể lặp lại cho việc triển khai tính năng, gỡ lỗi, kiểm thử, rà soát mã, chuyển đổi hệ thống và phát hành. Mục tiêu không phải là tạo ra nhiều mã hơn, mà là tạo ra <strong>kết quả đã được kiểm chứng nhanh hơn</strong>, với ràng buộc rõ ràng, bằng chứng có thể tái tạo, rủi ro được kiểm soát và bài học giúp lần làm việc sau tốt hơn.</p>
+<blockquote><p>Giao diện sản phẩm thay đổi thường xuyên. Hãy xem quy trình trong tài liệu này là hợp đồng kỹ thuật ổn định, nhưng luôn kiểm tra lại tài liệu của nhà cung cấp trước khi chuẩn hóa lệnh, quyền hạn, cơ chế tự động hóa hoặc quy trình triển khai.</p></blockquote>
+<h2 id="nhung-iem-a-uoc-cai-thien-sau-khi-kiem-chung">Những điểm đã được cải thiện sau khi kiểm chứng</h2>
+<div class="table-wrap"><table><caption>Những điểm đã được cải thiện sau khi kiểm chứng — bảng tham khảo</caption><thead><tr><th scope="col">Chủ đề trong bản nháp</th><th scope="col">Kết quả kiểm chứng</th><th scope="col">Hướng dẫn tốt hơn được áp dụng</th></tr></thead><tbody><tr><td>Khởi tạo dự án</td><td>Cả hai sản phẩm hiện đều có <code>/init</code>: Claude Code tạo <code>CLAUDE.md</code>; Codex tạo khung <code>AGENTS.md</code>.</td><td>Chỉ dùng <code>/init</code> làm điểm bắt đầu, sau đó bổ sung lệnh thật của dự án, ranh giới kiến trúc và quy tắc rà soát.</td></tr><tr><td>Lập kế hoạch</td><td>Claude Code có Plan mode; Codex có <code>/plan</code> cho công việc nhiều bước.</td><td>Chỉ lập kế hoạch khi có độ bất định, nhiều phụ thuộc hoặc chi phí hoàn tác đáng kể.</td></tr><tr><td>Rà soát mã</td><td><code>/review</code> của Codex là luồng rà soát chỉ đọc; Claude Code có <code>/code-review</code> và <code>/review</code> là bí danh.</td><td>Rà soát theo hợp đồng nhiệm vụ và mô hình rủi ro; thay đổi quan trọng vẫn cần người hoặc ngữ cảnh độc lập kiểm tra.</td></tr><tr><td>Làm việc song song</td><td>Claude Code hỗ trợ worktree qua CLI và subagent cô lập bằng worktree. Worktree của Codex được tài liệu hóa cho ứng dụng ChatGPT desktop và thường bắt đầu ở detached <code>HEAD</code>.</td><td>Mỗi luồng phải có phạm vi không chồng lấn, môi trường riêng, đầu ra rõ ràng và một người chịu trách nhiệm tích hợp.</td></tr><tr><td>Công việc dài hạn</td><td>Codex tách Goal mode và scheduled tasks. Claude tách <code>/loop</code> theo phiên, tác vụ desktop và cloud routine.</td><td>Chọn cơ chế dựa trên độ bền, trạng thái máy, quyền truy cập tệp cục bộ, quyền hạn và điều kiện dừng.</td></tr><tr><td>Chỉ dẫn kho mã</td><td>Codex đọc phân cấp <code>AGENTS.md</code>/<code>AGENTS.override.md</code>; chỉ dẫn gần thư mục làm việc hơn có ưu tiên cao hơn. Claude dùng <code>CLAUDE.md</code> và rule có phạm vi.</td><td>Giữ chỉ dẫn luôn nạp ngắn gọn, có thể kiểm tra; chuyển quy trình dài, ít dùng sang skill.</td></tr><tr><td>Skill, hook và MCP</td><td>Cả hai sản phẩm đều phân biệt chỉ dẫn tái sử dụng, tự động hóa theo sự kiện và kết nối công cụ bên ngoài.</td><td>Dùng skill cho phán đoán tái sử dụng, hook/CI cho cưỡng chế tất định, MCP cho quyền truy cập có kiểm soát vào hệ thống ngoài.</td></tr><tr><td>Kiểm chứng và rà soát</td><td>NIST SSDF tách rà soát/phân tích mã với kiểm thử mã thực thi; GitHub hỗ trợ required review và status check.</td><td>Không xem câu “trông ổn” của AI là bằng chứng. Lưu lệnh, kết quả, phát hiện rà soát, rủi ro còn lại và cách hoàn tác.</td></tr></tbody></table></div>
+<h2 id="chuan-lam-viec-chuyen-nghiep">Chuẩn làm việc chuyên nghiệp</h2>
+<p>Một kỹ sư sử dụng AI chuyên nghiệp có thể:</p>
+<ol><li>Xác định kết quả quan sát được và định nghĩa hoàn thành có thể kiểm tra.</li><li>Tách biệt dữ kiện, giả định, giả thuyết và quyết định.</li><li>Chỉ cung cấp ngữ cảnh có thẩm quyền cần thiết cho quyết định tiếp theo.</li><li>Tái tạo lỗi trước khi sửa mã khi điều kiện cho phép.</li><li>Thực hiện thay đổi nhỏ nhất nhưng đủ sức bảo vệ các bất biến đã công bố.</li><li>Kiểm chứng từ phép thử hẹp, nhanh đến phép thử rộng phù hợp với rủi ro.</li><li>Dùng một luồng rà soát độc lập cho thay đổi quan trọng.</li><li>Dừng ở cổng quyền hạn, an toàn, độ bất định hoặc phê duyệt kinh doanh.</li><li>Lưu bằng chứng, rủi ro còn lại và đường hoàn tác.</li><li>Chuyển bài học lặp lại thành chỉ dẫn, test, skill, hook, CI hoặc bộ đánh giá.</li></ol>
+<p>Đọc tài liệu tạo ra nhận thức. Luyện tập lặp lại với bằng chứng đo được mới tạo ra năng lực.</p>
+<h2 id="thang-truong-thanh-dua-tren-bang-chung">Thang trưởng thành dựa trên bằng chứng</h2>
+<div class="table-wrap"><table><caption>Thang trưởng thành dựa trên bằng chứng — bảng tham khảo</caption><thead><tr><th scope="col">Cấp độ</th><th scope="col">Hành vi quan sát được</th><th scope="col">Bằng chứng để tiến cấp</th></tr></thead><tbody><tr><td>L1 — Người dùng đầu ra</td><td>Yêu cầu kết quả và đánh giá chủ yếu bằng vẻ ngoài.</td><td>Một bản mô tả nhiệm vụ có kết quả quan sát được và phép kiểm tra có thể chạy.</td></tr><tr><td>L2 — Người định nghĩa nhiệm vụ</td><td>Cung cấp ngữ cảnh, ràng buộc, ví dụ và định nghĩa hoàn thành.</td><td>Ba nhiệm vụ hoàn tất với prompt lặp lại được và bằng chứng kiểm chứng được lưu.</td></tr><tr><td>L3 — Người vận hành quy trình</td><td>Dùng chỉ dẫn kho mã, kế hoạch theo rủi ro, test và rà soát.</td><td>Quy trình nhất quán, ít trôi phạm vi và có ghi rủi ro còn lại.</td></tr><tr><td>L4 — Kỹ sư hệ thống tác tử</td><td>Xây skill, hook, sandbox, cổng CI và bộ đánh giá.</td><td>Tự động hóa bắt được lỗi đã biết mà không che lỗi hay bỏ qua phê duyệt.</td></tr><tr><td>L5 — Người vận hành danh mục</td><td>Phân luồng theo rủi ro và đo kết quả qua nhiều nhiệm vụ.</td><td>Dữ liệu xu hướng cho thấy thông lượng đã kiểm chứng tăng, lỗi lọt giảm và dừng an toàn chính xác.</td></tr></tbody></table></div>
+<p>Không tự nhận cấp độ chỉ vì quen lệnh. Hãy tiến cấp bằng kết quả đã ghi nhận.</p>
+<h2 id="vong-lap-ky-thuat-co-kiem-soat-rui-ro">Vòng lặp kỹ thuật có kiểm soát rủi ro</h2>
+<figure class="diagram-card" aria-labelledby="diagram-1-caption">
+    <figcaption id="diagram-1-caption">Vòng lặp kỹ thuật có kiểm soát rủi ro</figcaption>
+    <p class="diagram-label">Các nhánh quyết định</p>
+    <div class="diagram-edges">
+    <div class="diagram-edge">
+      <span class="diagram-node">Xác định kết quả, phạm vi, bất biến, rủi ro và tiêu chí xong</span>
+      <span class="diagram-arrow"><span aria-hidden="true">→</span></span>
+      <span class="diagram-node">Đọc kho mã và nguồn có thẩm quyền</span>
+    </div>
+    <div class="diagram-edge">
+      <span class="diagram-node">Đọc kho mã và nguồn có thẩm quyền</span>
+      <span class="diagram-arrow"><span aria-hidden="true">→</span></span>
+      <span class="diagram-node">Lỗi hay tính năng?</span>
+    </div>
+    <div class="diagram-edge">
+      <span class="diagram-node">Lỗi hay tính năng?</span>
+      <span class="diagram-arrow">Lỗi <span aria-hidden="true">→</span></span>
+      <span class="diagram-node">Tái tạo lỗi và xếp hạng giả thuyết</span>
+    </div>
+    <div class="diagram-edge">
+      <span class="diagram-node">Lỗi hay tính năng?</span>
+      <span class="diagram-arrow">Tính năng <span aria-hidden="true">→</span></span>
+      <span class="diagram-node">Lập bản đồ giao diện, trường hợp biên và rủi ro chuyển đổi</span>
+    </div>
+    <div class="diagram-edge">
+      <span class="diagram-node">Tái tạo lỗi và xếp hạng giả thuyết</span>
+      <span class="diagram-arrow"><span aria-hidden="true">→</span></span>
+      <span class="diagram-node">Chọn thay đổi nhỏ nhất có khả năng phân biệt nguyên nhân</span>
+    </div>
+    <div class="diagram-edge">
+      <span class="diagram-node">Lập bản đồ giao diện, trường hợp biên và rủi ro chuyển đổi</span>
+      <span class="diagram-arrow"><span aria-hidden="true">→</span></span>
+      <span class="diagram-node">Chọn thay đổi nhỏ nhất có khả năng phân biệt nguyên nhân</span>
+    </div>
+    <div class="diagram-edge">
+      <span class="diagram-node">Chọn thay đổi nhỏ nhất có khả năng phân biệt nguyên nhân</span>
+      <span class="diagram-arrow"><span aria-hidden="true">→</span></span>
+      <span class="diagram-node">Chạy kiểm tra tập trung</span>
+    </div>
+    <div class="diagram-edge">
+      <span class="diagram-node">Chạy kiểm tra tập trung</span>
+      <span class="diagram-arrow"><span aria-hidden="true">→</span></span>
+      <span class="diagram-node">Kiểm tra tập trung đạt?</span>
+    </div>
+    <div class="diagram-edge">
+      <span class="diagram-node">Kiểm tra tập trung đạt?</span>
+      <span class="diagram-arrow">Không <span aria-hidden="true">→</span></span>
+      <span class="diagram-node">Tái tạo lỗi và xếp hạng giả thuyết</span>
+    </div>
+    <div class="diagram-edge">
+      <span class="diagram-node">Kiểm tra tập trung đạt?</span>
+      <span class="diagram-arrow">Có <span aria-hidden="true">→</span></span>
+      <span class="diagram-node">Chạy kiểm chứng rộng theo mức rủi ro</span>
+    </div>
+    <div class="diagram-edge">
+      <span class="diagram-node">Chạy kiểm chứng rộng theo mức rủi ro</span>
+      <span class="diagram-arrow"><span aria-hidden="true">→</span></span>
+      <span class="diagram-node">Rà soát mới theo hợp đồng nhiệm vụ</span>
+    </div>
+    <div class="diagram-edge">
+      <span class="diagram-node">Rà soát mới theo hợp đồng nhiệm vụ</span>
+      <span class="diagram-arrow"><span aria-hidden="true">→</span></span>
+      <span class="diagram-node">Đủ bằng chứng và rủi ro chấp nhận được?</span>
+    </div>
+    <div class="diagram-edge">
+      <span class="diagram-node">Đủ bằng chứng và rủi ro chấp nhận được?</span>
+      <span class="diagram-arrow">Chưa: cần sửa <span aria-hidden="true">→</span></span>
+      <span class="diagram-node">Chọn thay đổi nhỏ nhất có khả năng phân biệt nguyên nhân</span>
+    </div>
+    <div class="diagram-edge">
+      <span class="diagram-node">Đủ bằng chứng và rủi ro chấp nhận được?</span>
+      <span class="diagram-arrow">Chưa: cần phê duyệt <span aria-hidden="true">→</span></span>
+      <span class="diagram-node">Cổng quyết định của con người</span>
+    </div>
+    <div class="diagram-edge">
+      <span class="diagram-node">Cổng quyết định của con người</span>
+      <span class="diagram-arrow">Duyệt <span aria-hidden="true">→</span></span>
+      <span class="diagram-node">Stage, triển khai hoặc merge với phương án hoàn tác</span>
+    </div>
+    <div class="diagram-edge">
+      <span class="diagram-node">Cổng quyết định của con người</span>
+      <span class="diagram-arrow">Từ chối <span aria-hidden="true">→</span></span>
+      <span class="diagram-node">Dừng an toàn và giữ nguyên trạng thái hữu ích</span>
+    </div>
+    <div class="diagram-edge">
+      <span class="diagram-node">Đủ bằng chứng và rủi ro chấp nhận được?</span>
+      <span class="diagram-arrow">Đủ <span aria-hidden="true">→</span></span>
+      <span class="diagram-node">Stage, triển khai hoặc merge với phương án hoàn tác</span>
+    </div>
+    <div class="diagram-edge">
+      <span class="diagram-node">Stage, triển khai hoặc merge với phương án hoàn tác</span>
+      <span class="diagram-arrow"><span aria-hidden="true">→</span></span>
+      <span class="diagram-node">Smoke test, giám sát, lưu bằng chứng và bài học</span>
+    </div></div>
+    <details><summary>Xem mã Mermaid</summary><pre tabindex="0"><code>flowchart TD
+    A[&quot;Xác định kết quả, phạm vi, bất biến, rủi ro và tiêu chí xong&quot;] --&gt; B[&quot;Đọc kho mã và nguồn có thẩm quyền&quot;]
+    B --&gt; C{&quot;Lỗi hay tính năng?&quot;}
+    C -- &quot;Lỗi&quot; --&gt; D[&quot;Tái tạo lỗi và xếp hạng giả thuyết&quot;]
+    C -- &quot;Tính năng&quot; --&gt; E[&quot;Lập bản đồ giao diện, trường hợp biên và rủi ro chuyển đổi&quot;]
+    D --&gt; F[&quot;Chọn thay đổi nhỏ nhất có khả năng phân biệt nguyên nhân&quot;]
+    E --&gt; F
+    F --&gt; G[&quot;Chạy kiểm tra tập trung&quot;]
+    G --&gt; H{&quot;Kiểm tra tập trung đạt?&quot;}
+    H -- &quot;Không&quot; --&gt; D
+    H -- &quot;Có&quot; --&gt; I[&quot;Chạy kiểm chứng rộng theo mức rủi ro&quot;]
+    I --&gt; J[&quot;Rà soát mới theo hợp đồng nhiệm vụ&quot;]
+    J --&gt; K{&quot;Đủ bằng chứng và rủi ro chấp nhận được?&quot;}
+    K -- &quot;Chưa: cần sửa&quot; --&gt; F
+    K -- &quot;Chưa: cần phê duyệt&quot; --&gt; L[&quot;Cổng quyết định của con người&quot;]
+    L -- &quot;Duyệt&quot; --&gt; M[&quot;Stage, triển khai hoặc merge với phương án hoàn tác&quot;]
+    L -- &quot;Từ chối&quot; --&gt; N[&quot;Dừng an toàn và giữ nguyên trạng thái hữu ích&quot;]
+    K -- &quot;Đủ&quot; --&gt; M
+    M --&gt; O[&quot;Smoke test, giám sát, lưu bằng chứng và bài học&quot;]</code></pre></details>
+  </figure>
+<h3 id="section-1-xac-inh-hop-ong-nhiem-vu">1. Xác định hợp đồng nhiệm vụ</h3>
+<p>Ghi rõ:</p>
+<ul><li>Kết quả: điều người dùng hoặc hệ thống có thể quan sát.</li><li>Phạm vi: tệp, thành phần, môi trường và hành động được bao gồm hoặc loại trừ.</li><li>Bất biến: hành vi, API, tương thích, độ trễ, an toàn và dữ liệu phải được giữ nguyên.</li><li>Vector chấp nhận: kiểm tra hành vi, tự động, bảo mật, hiệu năng, vận hành và tài liệu.</li><li>Cổng con người: triển khai, phá hủy dữ liệu, truy cập bí mật, chi tiêu, cấp nguồn phần cứng hoặc chuyển đổi không thể đảo ngược.</li><li>Hoàn tác: cách khôi phục dịch vụ hoặc trạng thái khi kiểm chứng thất bại.</li></ul>
+<p>Bắt đầu từ <a href="templates/PROFESSIONAL_TASK_BRIEF.md"><code>templates/PROFESSIONAL_TASK_BRIEF.md</code></a>.</p>
+<h3 id="section-2-khao-sat-truoc-khi-chinh-sua">2. Khảo sát trước khi chỉnh sửa</h3>
+<p>Đọc chỉ dẫn kho mã, manifest phụ thuộc, module liên quan, test, log, ghi chú kiến trúc, cấu hình triển khai và—nếu có—sơ đồ mạch, datasheet. Yêu cầu tác tử gắn nhãn mỗi nhận định quan trọng là dữ kiện quan sát được, giả định hoặc câu hỏi chưa giải quyết.</p>
+<h3 id="section-3-tai-tao-loi-hoac-mo-hinh-hoa-thay-oi">3. Tái tạo lỗi hoặc mô hình hóa thay đổi</h3>
+<p>Với lỗi, tạo ca tái hiện nhỏ nhất nhưng ổn định; xếp hạng giả thuyết theo xác suất, ảnh hưởng và chi phí kiểm tra. Với tính năng, xác định giao diện, bất biến, đường lỗi, nhu cầu chuyển đổi và biên kiểm thử. Kế hoạch chỉ có giá trị khi làm giảm bất định; kế hoạch lặp lại nguyên văn yêu cầu thì không.</p>
+<h3 id="section-4-thuc-hien-thay-oi-nho-nhat-co-the-bao-ve-uoc">4. Thực hiện thay đổi nhỏ nhất có thể bảo vệ được</h3>
+<p>Nêu rõ điều không được thay đổi. Kiểm tra diff để phát hiện chỉnh sửa ngoài phạm vi, nhiễu từ tệp sinh tự động, xác thực bị xóa, fallback âm thầm, thay đổi phụ thuộc và lộ bí mật. Bản vá nhỏ giảm tải rà soát nhưng vẫn phải xử lý nguyên nhân gốc.</p>
+<h3 id="section-5-kiem-chung-theo-tang">5. Kiểm chứng theo tầng</h3>
+<p>Chạy phản hồi nhanh nhất có ích trước, sau đó mở rộng theo rủi ro:</p>
+<ol><li>Ca tái hiện hoặc unit test tập trung.</li><li>Kiểm tra type, lint và thành phần bị ảnh hưởng.</li><li>Integration test hoặc end-to-end test.</li><li>Kiểm tra bảo mật, hiệu năng, chuyển đổi, mô phỏng hoặc phần cứng khi cần.</li><li>Build, đóng gói, preview deployment và smoke test.</li></ol>
+<p>Lưu chính xác lệnh, môi trường, kết quả và mọi kiểm tra bị bỏ qua. NIST SSDF xem rà soát/phân tích mã và kiểm thử mã thực thi là hai thực hành bổ trợ, không thay thế nhau.</p>
+<h3 id="section-6-ra-soat-oc-lap">6. Rà soát độc lập</h3>
+<p>Cung cấp cho người rà soát hợp đồng nhiệm vụ, diff, bằng chứng test và mô hình đe dọa hoặc lỗi. Yêu cầu phát hiện được sắp theo mức nghiêm trọng, có kịch bản hỏng cụ thể và tham chiếu tệp/dòng. <code>/review</code> của Codex và <code>/code-review</code> của Claude Code là các luồng chuyên dụng, nhưng công việc rủi ro cao vẫn phải tuân theo phê duyệt của con người và status check của kho mã.</p>
+<h3 id="section-7-phat-hanh-quan-sat-va-hoc">7. Phát hành, quan sát và học</h3>
+<p>Trước khi merge hoặc triển khai, xác nhận phê duyệt, khả năng hoàn tác, giám sát và người chịu trách nhiệm. Sau phát hành, chạy smoke check, theo dõi telemetry liên quan, ghi rủi ro còn lại và biến lỗi lặp lại thành kiểm soát bền vững.</p>
+<h2 id="ban-o-tinh-nang-a-kiem-chung">Bản đồ tính năng đã kiểm chứng</h2>
+<div class="table-wrap"><table><caption>Bản đồ tính năng đã kiểm chứng — bảng tham khảo</caption><thead><tr><th scope="col">Nhu cầu</th><th scope="col">Claude Code</th><th scope="col">Codex / ứng dụng ChatGPT desktop</th><th scope="col">Ghi chú kỹ thuật</th></tr></thead><tbody><tr><td>Khởi tạo chỉ dẫn</td><td><code>/init</code> tạo <code>CLAUDE.md</code>; <code>.claude/rules/</code> dành cho rule có phạm vi.</td><td><code>/init</code> tạo khung <code>AGENTS.md</code>; dùng <code>AGENTS.md</code> hoặc <code>AGENTS.override.md</code> lồng nhau cho phạm vi hẹp hơn.</td><td>Nội dung sinh ra chỉ là khung ban đầu.</td></tr><tr><td>Lập kế hoạch</td><td><code>/plan</code> hoặc khởi động bằng <code>claude --permission-mode plan</code>.</td><td>Nhập <code>/plan</code> trong ô soạn thảo.</td><td>Chỉ dùng khi phụ thuộc, quyền sở hữu hoặc chi phí hoàn tác đủ lớn.</td></tr><tr><td>Quản lý ngữ cảnh</td><td><code>/clear</code>, <code>/compact</code>, <code>/context</code>, <code>/rewind</code>, <code>/btw</code> phục vụ mục đích khác nhau.</td><td>Dùng <code>/compact</code>, <code>/side</code>, task riêng và tài liệu bền vững trong kho mã.</td><td>Không phụ thuộc vào lịch sử chat cho quy tắc quan trọng.</td></tr><tr><td>Rà soát thay đổi</td><td><code>/code-review</code>; <code>/review</code> là bí danh theo tài liệu hiện tại.</td><td><code>/review</code> rà soát thay đổi chưa commit hoặc so với nhánh gốc mà không sửa working tree.</td><td>Phải xác định rõ phạm vi rà soát.</td></tr><tr><td>Cô lập song song</td><td><code>claude --worktree</code>; subagent có thể dùng <code>isolation: worktree</code>.</td><td>Dùng <code>/worktree</code> hoặc chọn Worktree trong desktop; các chat song song không nên sửa cùng checkout.</td><td>Worktree vẫn chia sẻ metadata Git; phải tách cả quyền sở hữu tệp và trách nhiệm tích hợp.</td></tr><tr><td>Mục tiêu dài hạn</td><td>Dùng mục tiêu có giới hạn, background work hoặc cơ chế lịch phù hợp.</td><td><code>/goal</code> giữ mục tiêu liên tục trong chat nhưng không mở rộng quyền.</td><td>Luôn có kết quả, ràng buộc, kiểm chứng, ngân sách và điều kiện dừng.</td></tr><tr><td>Công việc theo lịch</td><td><code>/loop</code> theo phiên; desktop task và cloud routine khác nhau về độ bền và truy cập tệp cục bộ.</td><td>Scheduled task có thể chạy trong dự án cục bộ hoặc worktree riêng; vẫn bị ràng buộc bởi quyền và trạng thái máy.</td><td>Thử prompt tương tác trước và xem kỹ các lần chạy đầu.</td></tr><tr><td>Quy trình tái sử dụng</td><td>Skill.</td><td>Skill.</td><td>Dùng cho tri thức theo nhu cầu hoặc phán đoán lặp lại.</td></tr><tr><td>Cưỡng chế tất định</td><td>Hook, CI, permission hoặc rule của kho mã.</td><td>Hook, CI, sandbox/approval policy hoặc rule của kho mã.</td><td>Chỉ dẫn ngôn ngữ tự nhiên không phải ranh giới bảo mật cứng.</td></tr><tr><td>Hệ thống bên ngoài</td><td>MCP server hoặc connector/plugin được hỗ trợ.</td><td>MCP server, app hoặc plugin.</td><td>Tối thiểu hóa credential và phạm vi công cụ; tách quyền đọc với quyền ghi.</td></tr></tbody></table></div>
+<h2 id="chon-che-o-theo-rui-ro">Chọn chế độ theo rủi ro</h2>
+<div class="table-wrap"><table><caption>Chọn chế độ theo rủi ro — bảng tham khảo</caption><thead><tr><th scope="col">Dạng nhiệm vụ</th><th scope="col">Chế độ đề xuất</th><th scope="col">Bằng chứng tối thiểu</th></tr></thead><tbody><tr><td>Chỉnh sửa nhỏ, cục bộ, dễ đảo ngược</td><td>Làm trực tiếp sau khảo sát ngắn</td><td>Regression/behavior check tập trung và lint/type/build bị ảnh hưởng.</td></tr><tr><td>Lỗi chưa rõ nguyên nhân</td><td>Gỡ lỗi dựa trên bằng chứng</td><td>Ca tái hiện ổn định, nhật ký giả thuyết, giải thích nguyên nhân gốc và regression test.</td></tr><tr><td>Tính năng qua nhiều thành phần</td><td>Lập kế hoạch, triển khai theo chặng, rà soát mới</td><td>Kiểm tra chấp nhận tại biên thành phần và bằng chứng tích hợp.</td></tr><tr><td>Chuyển đổi phụ thuộc hoặc dữ liệu</td><td>Kế hoạch theo giai đoạn có checkpoint</td><td>Ma trận tương thích, diễn tập migration, quan sát được và rollback đã thử.</td></tr><tr><td>Thay đổi nhạy cảm bảo mật</td><td>Quy trình theo threat model, có cổng con người</td><td>Kiểm tra bảo mật, rà soát độc lập, quyền tối thiểu và bằng chứng audit.</td></tr><tr><td>Firmware, FPGA hoặc phần cứng</td><td>Mô phỏng trước, xác thực phòng lab có kiểm soát sau</td><td>Giới hạn an toàn, đo lường, khôi phục và quyền rõ ràng trước khi cấp nguồn.</td></tr><tr><td>Công việc nền lặp lại</td><td>Chỉ lên lịch sau khi thử tương tác</td><td>Tính lặp an toàn, ngân sách retry/thời gian, điều kiện dừng, thông báo và xem xét các lần đầu.</td></tr></tbody></table></div>
+<h2 id="muoi-ky-nang-can-luyen-co-chu-ich">Mười kỹ năng cần luyện có chủ đích</h2>
+<ol><li><strong>Định nghĩa hợp đồng trước</strong> — Chuyển yêu cầu mơ hồ thành kết quả, ràng buộc, bất biến, phép kiểm tra và cổng phê duyệt. Bằng chứng: kỹ sư khác tự quyết định đạt/trượt được.</li><li><strong>Gỡ lỗi bằng giả thuyết</strong> — Xếp hạng nguyên nhân và chạy phép thử rẻ nhất có thể phân biệt chúng. Bằng chứng: regression test thất bại trên mã cũ và đạt trên bản sửa.</li><li><strong>Kỹ thuật ngữ cảnh</strong> — Giữ quy tắc ổn định trong chỉ dẫn kho mã, chỉ nạp bằng chứng theo nhiệm vụ khi cần. Bằng chứng: task mới tuân đúng quy trình mà không cần giải thích dài.</li><li><strong>Chia nhiệm vụ theo rủi ro</strong> — Tách tại các ranh giới có thể kiểm chứng độc lập. Bằng chứng: diff nhỏ hơn, vòng review ngắn hơn và ít lần chạy bỏ dở.</li><li><strong>Thiết kế chỉ dẫn kho mã</strong> — Lưu lệnh thật, ranh giới kiến trúc, hành động cấm và rule review trong <code>AGENTS.md</code> hoặc <code>CLAUDE.md</code>. Bằng chứng: tác tử tự tìm và chạy đúng kiểm tra.</li><li><strong>Tách người viết và người rà soát</strong> — Dùng ngữ cảnh mới hoặc người đủ năng lực với hợp đồng gốc và bằng chứng thô. Bằng chứng: phát hiện lỗi cụ thể hoặc xác nhận rủi ro cụ thể, không chỉ bình luận phong cách.</li><li><strong>Song song an toàn</strong> — Dùng worktree/môi trường riêng, quyền sở hữu không chồng lấn và một người tích hợp. Bằng chứng: không có race trên tệp, xung đột ẩn hoặc worktree bị bỏ quên.</li><li><strong>Chọn đúng cơ chế mở rộng</strong> — Skill cho quy trình; hook/CI cho cưỡng chế; MCP/app cho hệ thống ngoài. Bằng chứng: hành vi quan sát được, quyền giới hạn và dễ kiểm tra hơn prompt tự do.</li><li><strong>Bộ đánh giá và retrospective</strong> — Chạy lại ca đại diện sau khi đổi prompt, model, chỉ dẫn hoặc harness. Bằng chứng: quyết định dựa trên kết quả đo, không dựa trên cảm giác.</li><li><strong>Tự động hóa có giới hạn</strong> — Đặt ngân sách thời gian, công cụ, chi phí, retry, quyền và lỗi. Bằng chứng: hệ thống dừng an toàn, giữ trạng thái hữu ích và giải thích lý do dừng.</li></ol>
+<h2 id="chuong-trinh-luyen-tap-sau-tuan">Chương trình luyện tập sáu tuần</h2>
+<div class="table-wrap"><table><caption>Chương trình luyện tập sáu tuần — bảng tham khảo</caption><thead><tr><th scope="col">Tuần</th><th scope="col">Trọng tâm</th><th scope="col">Sản phẩm bắt buộc</th><th scope="col">Điều kiện hoàn thành</th></tr></thead><tbody><tr><td>1</td><td>Hợp đồng và kiểm chứng</td><td>Ba task brief có vector chấp nhận.</td><td>Đồng nghiệp chạy được từng kiểm tra mà không hỏi thêm.</td></tr><tr><td>2</td><td>Gỡ lỗi và ngữ cảnh</td><td>Hai lỗi có ca tái hiện, giả thuyết và regression test.</td><td>Phân biệt rõ nguyên nhân gốc với triệu chứng.</td></tr><tr><td>3</td><td>Chỉ dẫn kho mã</td><td>Cải thiện <code>AGENTS.md</code> và/hoặc <code>CLAUDE.md</code>; thử với task mới.</td><td>Tự động tìm được đúng lệnh và ranh giới.</td></tr><tr><td>4</td><td>Rà soát và cô lập</td><td>Một bài writer/reviewer và một bài worktree.</td><td>Phát hiện đã xử lý; người tích hợp rõ ràng.</td></tr><tr><td>5</td><td>Kỹ thuật harness</td><td>Thêm một skill tập trung hoặc hook tất định và bộ đánh giá nhỏ.</td><td>Kiểm soát kích hoạt đúng và không che lỗi.</td></tr><tr><td>6</td><td>Công việc dài hạn có kiểm soát</td><td>Chạy một goal hoặc scheduled task đầu-cuối có giới hạn.</td><td>Ghi đủ ngân sách, hành vi dừng, bằng chứng và retrospective.</td></tr></tbody></table></div>
+<p>Ưu tiên công việc thật trong kho mã. Chỉ tăng mức tự chủ sau khi các nhiệm vụ nhỏ liên tục hoàn thành với bằng chứng đầy đủ.</p>
+<h2 id="bang-o-luong">Bảng đo lường</h2>
+<p>Theo dõi tại <a href="test-set/professional-practice-scorecard.csv"><code>test-set/professional-practice-scorecard.csv</code></a>.</p>
+<div class="table-wrap"><table><caption>Bảng đo lường — bảng tham khảo</caption><thead><tr><th scope="col">Chỉ số</th><th scope="col">Định nghĩa</th><th scope="col">Hướng mong muốn</th></tr></thead><tbody><tr><td>Thời gian đến kết quả đã kiểm chứng</td><td>Số phút từ lúc chấp nhận hợp đồng đến khi hoàn thành có bằng chứng.</td><td>Giảm nhưng không hạ chất lượng kiểm tra.</td></tr><tr><td>Tỷ lệ đạt ngay lần đầu</td><td>Nhiệm vụ đạt toàn bộ kiểm tra ở bản nộp đầu / nhiệm vụ hoàn tất.</td><td>Tăng.</td></tr><tr><td>Sửa đổi của con người</td><td>Sửa đổi quan trọng sau khi tác tử tuyên bố hoàn thành.</td><td>Giảm.</td></tr><tr><td>Độ đầy đủ bằng chứng</td><td>Trường bằng chứng đã điền / trường bắt buộc.</td><td>Tiến tới 100%.</td></tr><tr><td>Tỷ lệ trôi phạm vi</td><td>Nhiệm vụ có thay đổi ngoài phạm vi / nhiệm vụ hoàn tất.</td><td>Giảm.</td></tr><tr><td>Tỷ lệ lỗi lọt</td><td>Nhiệm vụ đã chấp nhận nhưng phát hiện lỗi sau đó / nhiệm vụ đã chấp nhận.</td><td>Giảm.</td></tr><tr><td>Tỷ lệ dừng an toàn đúng</td><td>Lần dừng đúng tại cổng / tình huống phải dừng.</td><td>Tiến tới 100%.</td></tr><tr><td>Tỷ lệ mã hóa bài học</td><td>Bài học lặp lại được chuyển thành kiểm soát bền vững / bài học lặp lại đã nhận diện.</td><td>Tăng.</td></tr><tr><td>Tỷ lệ làm lại</td><td>Thời gian sửa công việc AI đáng lẽ tránh được / tổng thời gian.</td><td>Giảm.</td></tr></tbody></table></div>
+<p>Xem xu hướng hằng tuần. Không được cải thiện chỉ số bằng cách âm thầm thu hẹp định nghĩa hoàn thành.</p>
+<h2 id="prompt-trien-khai-tai-su-dung">Prompt triển khai tái sử dụng</h2>
+<pre tabindex="0"><code class="language-text">Vai trò: Là kỹ sư triển khai cho kho mã này.
+
+Kết quả:
+&lt;kết quả người dùng hoặc hệ thống có thể quan sát&gt;
+
+Bằng chứng và ngữ cảnh:
+- Đọc AGENTS.md/CLAUDE.md đang có hiệu lực cùng mã, test, log và tài liệu liên quan trước.
+- Gắn nhãn dữ kiện quan sát được, giả định và câu hỏi chưa giải quyết.
+
+Ràng buộc:
+- Trong phạm vi: &lt;mục&gt;
+- Ngoài phạm vi: &lt;mục&gt;
+- Phải giữ: &lt;giao diện, hành vi, tương thích, hiệu năng, giới hạn an toàn&gt;
+- Cổng con người: dừng trước &lt;triển khai, phá hủy, truy cập bí mật, chi tiêu, thao tác phần cứng&gt;.
+
+Định nghĩa hoàn thành:
+- Kiểm tra hành vi: &lt;mệnh đề quan sát được&gt;
+- Kiểm tra tự động: &lt;lệnh hoặc bộ test&gt;
+- Kiểm tra theo rủi ro: &lt;bảo mật, hiệu năng, migration, phần cứng, vận hành&gt;
+- Bằng chứng: tệp đã đổi, lệnh và kết quả, kiểm tra bỏ qua, rủi ro còn lại, ghi chú rollback.
+
+Quy trình:
+1. Khảo sát và chỉ tóm tắt kiến trúc liên quan.
+2. Với lỗi, tái tạo và xếp hạng giả thuyết; với tính năng, đề xuất kế hoạch có giới hạn nếu cần.
+3. Thực hiện thay đổi nhỏ nhất có thể bảo vệ được; tránh chỉnh sửa ngoài phạm vi.
+4. Kiểm chứng từ phép thử tập trung đến phép thử rộng theo rủi ro.
+5. Rà soát diff theo hợp đồng này và trung thực báo mọi mục chưa đạt.</code></pre>
+<h2 id="prompt-ra-soat-tai-su-dung">Prompt rà soát tái sử dụng</h2>
+<pre tabindex="0"><code class="language-text">Hãy là người rà soát độc lập. Không sửa tệp.
+
+Đầu vào:
+- Hợp đồng nhiệm vụ gốc
+- Diff hoặc khoảng commit
+- Lệnh kiểm chứng và kết quả thô
+- Rủi ro còn lại đã biết
+
+Rà soát:
+1. Hành vi sai và trường hợp biên bị thiếu
+2. Bất biến bị vi phạm hoặc trôi phạm vi
+3. Rủi ro bảo mật, riêng tư, đồng thời và mất dữ liệu
+4. Test thiếu hoặc yếu
+5. Khoảng trống vận hành, migration, quan sát và rollback
+
+Đưa phát hiện lên trước, sắp theo mức nghiêm trọng. Với mỗi phát hiện, nêu:
+- tệp và dòng
+- kịch bản hỏng cụ thể
+- vì sao bằng chứng hiện tại không bắt được
+- cách sửa nhỏ nhất hợp lý
+
+Sau đó liệt kê câu hỏi mở và rủi ro còn lại. Nếu không có phát hiện, hãy nói rõ và nêu phần chưa được kiểm chứng.</code></pre>
+<h2 id="checklist-hoan-thanh">Checklist hoàn thành</h2>
+<ul><li><span class="check" aria-hidden="true">☐</span> Kết quả và định nghĩa hoàn thành có thể quan sát.</li><li><span class="check" aria-hidden="true">☐</span> Phạm vi, bất biến và cổng con người rõ ràng.</li><li><span class="check" aria-hidden="true">☐</span> Dữ kiện và giả định đã tách biệt.</li><li><span class="check" aria-hidden="true">☐</span> Có ca tái hiện lỗi hoặc phân tích biên tính năng.</li><li><span class="check" aria-hidden="true">☐</span> Diff không chứa thay đổi không giải thích được.</li><li><span class="check" aria-hidden="true">☐</span> Đã chạy và lưu kiểm tra tập trung cùng kiểm tra theo rủi ro.</li><li><span class="check" aria-hidden="true">☐</span> Rà soát dùng hợp đồng gốc và bằng chứng thô.</li><li><span class="check" aria-hidden="true">☐</span> Đã ghi rủi ro còn lại, kiểm tra bỏ qua và rollback.</li><li><span class="check" aria-hidden="true">☐</span> Đã đáp ứng phê duyệt merge hoặc triển khai.</li><li><span class="check" aria-hidden="true">☐</span> Bài học lặp lại đã được mã hóa hoặc hoãn có chủ đích với người phụ trách.</li></ul>
+<h2 id="nguon-co-tham-quyen">Nguồn có thẩm quyền</h2>
+<h3 id="openai-codex">OpenAI / Codex</h3>
+<ul><li><a href="https://learn.chatgpt.com/docs/reference/slash-commands">Lệnh slash của Codex</a></li><li><a href="https://learn.chatgpt.com/docs/prompting">Prompting và Plan mode của Codex</a></li><li><a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Cách Codex tìm và ưu tiên <code>AGENTS.md</code></a></li><li><a href="https://learn.chatgpt.com/docs/code-review?surface=app">Rà soát mã bằng Codex</a></li><li><a href="https://learn.chatgpt.com/docs/environments/git-worktrees">Worktree trong Codex</a></li><li><a href="https://learn.chatgpt.com/docs/long-running-work">Công việc dài hạn và Goal mode</a></li><li><a href="https://learn.chatgpt.com/docs/automations">Scheduled task trong Codex</a></li><li><a href="https://learn.chatgpt.com/docs/build-skills">Skill trong Codex</a></li><li><a href="https://learn.chatgpt.com/docs/hooks">Hook trong Codex</a></li><li><a href="https://learn.chatgpt.com/docs/extend/mcp?surface=cli">MCP trong Codex</a></li></ul>
+<h3 id="anthropic-claude-code">Anthropic / Claude Code</h3>
+<ul><li><a href="https://code.claude.com/docs/en/commands">Các lệnh Claude Code</a></li><li><a href="https://code.claude.com/docs/en/common-workflows">Quy trình phổ biến và Plan mode</a></li><li><a href="https://code.claude.com/docs/en/worktrees">Worktree trong Claude Code</a></li><li><a href="https://code.claude.com/docs/en/sub-agents">Subagent trong Claude Code</a></li><li><a href="https://code.claude.com/docs/en/features-overview">Cách chọn cơ chế mở rộng</a></li><li><a href="https://code.claude.com/docs/en/scheduled-tasks">Scheduled task trong Claude Code</a></li></ul>
+<h3 id="kiem-soat-ky-thuat">Kiểm soát kỹ thuật</h3>
+<ul><li><a href="https://csrc.nist.gov/pubs/sp/800/218/final">NIST Secure Software Development Framework (SSDF) 1.1</a></li><li><a href="https://git-scm.com/docs/git-worktree.html">Tài liệu Git worktree</a></li><li><a href="https://docs.github.com/en/pull-requests/reference/pull-request-reviews">GitHub pull request review</a></li><li><a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/about-status-checks">GitHub status check</a></li></ul>
+<p>Mô hình trưởng thành, chương trình luyện tập, chỉ số và vòng lặp nhiệm vụ là phần tổng hợp kỹ thuật từ các nguồn trên, không phải tiêu chuẩn do nhà cung cấp định nghĩa.</p>
+    </main>
+  </div>
+  <footer><div class="guide-wrap"><a href="PROFESSIONAL_PRACTICE_GUIDE_VI.md">Markdown tiếng Việt</a> · <a href="index.html">AI Engineering Launchpad</a></div></footer>
+  <script>
+    const button = document.getElementById("theme-toggle");
+    button.addEventListener("click", () => {
+      const dark = document.documentElement.dataset.theme !== "dark";
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+      button.setAttribute("aria-pressed", String(dark));
+    });
+  </script>
+</body>
+</html>

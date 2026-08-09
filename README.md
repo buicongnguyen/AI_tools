@@ -2,7 +2,7 @@
 
 [![Deploy GitHub Pages](https://github.com/buicongnguyen/AI_tools/actions/workflows/pages.yml/badge.svg)](https://github.com/buicongnguyen/AI_tools/actions/workflows/pages.yml)
 
-Last verified: 2026-07-26
+Last verified: 2026-08-09
 
 An evidence-first field guide for software engineers using Claude Code and Codex to research, plan, implement, debug, test, review, and deploy real work. It also covers prompt design, agent harnesses, Loop Engineering, and engineering-specific ChatGPT/GPT-5.6 workflows.
 
@@ -14,7 +14,7 @@ An evidence-first field guide for software engineers using Claude Code and Codex
 |---|---|---|
 | Ship a real task | [`index.html`](index.html) | Copy [`templates/PROFESSIONAL_TASK_BRIEF.md`](templates/PROFESSIONAL_TASK_BRIEF.md), define acceptance evidence, then use the Claude/Codex path. |
 | Choose a current model | [`model-selection.html`](model-selection.html) | Route by task difficulty and evidence; record a fallback and evaluation result. |
-| Build professional habits | [`professional-ai-engineering.html`](professional-ai-engineering.html) | Follow the six-week curriculum and record outcomes in the scorecard. |
+| Build professional habits | [`professional-ai-engineering.html`](professional-ai-engineering.html) | Follow the six-week curriculum, read the verified [English](professional-practice-guide-en.html) or [Vietnamese](professional-practice-guide-vi.html) edition, and record outcomes in the scorecard. |
 | Practice on realistic failures | [`software-engineering-cases.html`](software-engineering-cases.html) | Run the executable [token-refresh race lab](labs/auth-refresh-race/README.md), then attempt the other five cases. |
 
 The guide switches between Claude Code and Codex wherever their controls, instruction files, or review workflows differ. Shared engineering principles remain provider-neutral.
@@ -72,6 +72,8 @@ The repository currently publishes a protocol and blank scorecards, not comparat
 - [`AI_HARNESS_GUIDE.md`](AI_HARNESS_GUIDE.md) — context, tools, permissions, memory, verification, and observability.
 - [`loop-engineering.html`](loop-engineering.html) — safe, convergent, evaluated agent loops.
 - [`professional-ai-engineering.html`](professional-ai-engineering.html) — synchronized Claude/Codex views, curriculum, and scorecard.
+- [`PROFESSIONAL_PRACTICE_GUIDE.md`](PROFESSIONAL_PRACTICE_GUIDE.md) / [`professional-practice-guide-en.html`](professional-practice-guide-en.html) — verified English professional-practice guide and generated web edition.
+- [`PROFESSIONAL_PRACTICE_GUIDE_VI.md`](PROFESSIONAL_PRACTICE_GUIDE_VI.md) / [`professional-practice-guide-vi.html`](professional-practice-guide-vi.html) — Vietnamese guide and generated web edition.
 - [`software-engineering-cases.html`](software-engineering-cases.html) — six debugging, backend, performance, frontend, migration, and incident cases.
 - [`labs/auth-refresh-race`](labs/auth-refresh-race/README.md) — executable debugging lab.
 - [`templates`](templates) — task briefs, agent instructions, evaluator prompts, debug runbook, and loop contracts.

@@ -7,9 +7,14 @@ const required = [
   "model-selection.html",
   "loop-engineering.html",
   "professional-ai-engineering.html",
+  "professional-practice-guide-en.html",
+  "professional-practice-guide-vi.html",
   "software-engineering-cases.html",
   "assets/accessibility.css",
+  "assets/professional-guide.css",
   "README.md",
+  "PROFESSIONAL_PRACTICE_GUIDE.md",
+  "PROFESSIONAL_PRACTICE_GUIDE_VI.md",
   "MODEL_SELECTION_GUIDE.md",
   "SOURCES.md",
   "CONTRIBUTING.md",
@@ -38,7 +43,10 @@ const htmlFiles = fs.readdirSync(root).filter((file) => file.endsWith(".html"));
 for (const file of htmlFiles) {
   const html = fs.readFileSync(path.join(root, file), "utf8");
   if (!/^<!doctype html>/i.test(html)) fail(`${file}: missing doctype`);
-  if (!/<html\s+[^>]*lang="en"[^>]*>/i.test(html)) fail(`${file}: missing language`);
+  const language = html.match(/<html\s+[^>]*lang="([^"]+)"[^>]*>/i)?.[1];
+  if (!language) fail(`${file}: missing language`);
+  if (file === "professional-practice-guide-vi.html" && language !== "vi") fail(`${file}: expected Vietnamese language metadata`);
+  if (file !== "professional-practice-guide-vi.html" && language !== "en") fail(`${file}: expected English language metadata`);
   if (!/<meta name="description"/i.test(html)) fail(`${file}: missing meta description`);
   if (!/<link rel="canonical"/i.test(html)) fail(`${file}: missing canonical URL`);
   if (!/<meta property="og:title"/i.test(html)) fail(`${file}: missing OpenGraph metadata`);
@@ -134,6 +142,16 @@ for (const [file, text] of [
 }
 if (!/^# Official Sources\r?\n\r?\nVerified 2026-07-26\./.test(sources)) {
   fail("SOURCES.md: model guidance has not been verified for the current content pass (2026-07-26)");
+}
+
+for (const [file, requiredText] of [
+  ["PROFESSIONAL_PRACTICE_GUIDE.md", "Last verified:** 2026-08-09"],
+  ["PROFESSIONAL_PRACTICE_GUIDE_VI.md", "Kiểm chứng lần cuối:** 2026-08-09"],
+  ["professional-practice-guide-en.html", "Risk-controlled engineering loop"],
+  ["professional-practice-guide-vi.html", "Vòng lặp kỹ thuật có kiểm soát rủi ro"]
+]) {
+  const text = fs.readFileSync(path.join(root, file), "utf8");
+  if (!text.includes(requiredText)) fail(`${file}: missing verified professional-guide content`);
 }
 
 if (failures.length) {

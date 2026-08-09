@@ -4,10 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test:static": "node scripts/validate-site.mjs",
+    "build:guides": "node scripts/build-professional-guides.mjs",
+    "build:guides:check": "node scripts/build-professional-guides.mjs --check",
+    "test:static": "npm run build:guides:check && node scripts/validate-site.mjs",
     "test:html": "html-validate \"*.html\"",
     "test:lab": "npm --prefix labs/auth-refresh-race run verify:lab",
-    "test:browser": "playwright test",
+    "test:browser": "node scripts/run-browser-tests.mjs",
     "test": "npm run test:static && npm run test:html && npm run test:lab && npm run test:browser"
   },
   "devDependencies": {

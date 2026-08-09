@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An evidence-based professional practice guide for AI-assisted software engineering with Claude Code and Codex.">
+  <link rel="canonical" href="https://buicongnguyen.github.io/AI_tools/professional-practice-guide-en.html">
+  <meta property="og:title" content="Professional AI-Assisted Software Engineering with Claude Code and Codex">
+  <meta property="og:description" content="An evidence-based professional practice guide for AI-assisted software engineering with Claude Code and Codex.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://buicongnguyen.github.io/AI_tools/professional-practice-guide-en.html">
+  <meta property="og:locale" content="en_US">
+  <title>Professional AI Engineering with Claude Code + Codex</title>
+  <link rel="stylesheet" href="assets/accessibility.css">
+  <link rel="stylesheet" href="assets/professional-guide.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="guide-hero">
+    <div class="guide-wrap">
+      <nav class="guide-actions" aria-label="Language and guide links">
+        <a class="pill active" href="professional-practice-guide-en.html" aria-current="page">English Markdown</a>
+        <a class="pill" href="professional-practice-guide-vi.html">Tiếng Việt</a>
+        <a class="pill" href="professional-ai-engineering.html">Interactive guide</a>
+        <button class="pill theme-toggle" id="theme-toggle" type="button" aria-pressed="false">◐ Theme</button>
+      </nav>
+      <p class="eyebrow">Verified 2026-08-09 · Evidence-first practice</p>
+      <h1>Professional AI-Assisted Software Engineering with Claude Code and Codex</h1>
+      <p>An evidence-based professional practice guide for AI-assisted software engineering with Claude Code and Codex.</p>
+    </div>
+  </header>
+  <div class="guide-layout guide-wrap">
+    <aside class="toc" aria-label="On this page">
+      <strong>On this page</strong>
+      <a class="toc-level-2" href="#what-the-verification-pass-improved">What the verification pass improved</a>
+<a class="toc-level-2" href="#professional-standard">Professional standard</a>
+<a class="toc-level-2" href="#evidence-based-maturity-ladder">Evidence-based maturity ladder</a>
+<a class="toc-level-2" href="#the-risk-controlled-engineering-loop">The risk-controlled engineering loop</a>
+<a class="toc-level-3" href="#section-1-define-the-contract">1. Define the contract</a>
+<a class="toc-level-3" href="#section-2-inspect-before-editing">2. Inspect before editing</a>
+<a class="toc-level-3" href="#section-3-reproduce-or-model-the-change">3. Reproduce or model the change</a>
+<a class="toc-level-3" href="#section-4-make-the-smallest-defensible-change">4. Make the smallest defensible change</a>
+<a class="toc-level-3" href="#section-5-verify-in-layers">5. Verify in layers</a>
+<a class="toc-level-3" href="#section-6-review-independently">6. Review independently</a>
+<a class="toc-level-3" href="#section-7-release-observe-and-learn">7. Release, observe, and learn</a>
+<a class="toc-level-2" href="#verified-product-mapping">Verified product mapping</a>
+<a class="toc-level-2" href="#choose-the-operating-mode-by-risk">Choose the operating mode by risk</a>
+<a class="toc-level-2" href="#ten-practices-to-acquire-deliberately">Ten practices to acquire deliberately</a>
+<a class="toc-level-2" href="#six-week-practice-curriculum">Six-week practice curriculum</a>
+<a class="toc-level-2" href="#measurement-scorecard">Measurement scorecard</a>
+<a class="toc-level-2" href="#reusable-implementation-prompt">Reusable implementation prompt</a>
+<a class="toc-level-2" href="#reusable-reviewer-prompt">Reusable reviewer prompt</a>
+<a class="toc-level-2" href="#completion-checklist">Completion checklist</a>
+<a class="toc-level-2" href="#authoritative-references">Authoritative references</a>
+<a class="toc-level-3" href="#openai-codex">OpenAI / Codex</a>
+<a class="toc-level-3" href="#anthropic-claude-code">Anthropic / Claude Code</a>
+<a class="toc-level-3" href="#engineering-controls">Engineering controls</a>
+    </aside>
+    <main id="main-content" class="guide-content">
+      <p><strong>Language:</strong> English <strong>Last verified:</strong> 2026-08-09</p>
+<p>This guide turns AI coding tools into a repeatable engineering practice for implementation, debugging, testing, review, migration, and deployment. The objective is not to generate more code. It is to produce <strong>verified outcomes faster</strong>, with explicit constraints, reproducible evidence, controlled risk, and lessons that improve the next task.</p>
+<blockquote><p>Product interfaces change frequently. Treat the workflow in this guide as the stable contract, but recheck vendor documentation before standardizing commands, permissions, automation, or deployment behavior.</p></blockquote>
+<h2 id="what-the-verification-pass-improved">What the verification pass improved</h2>
+<div class="table-wrap"><table><caption>What the verification pass improved — reference table</caption><thead><tr><th scope="col">Draft topic</th><th scope="col">Verified finding</th><th scope="col">Better guidance used here</th></tr></thead><tbody><tr><td>Project initialization</td><td>Both products currently document <code>/init</code>: Claude Code generates <code>CLAUDE.md</code>; Codex generates an <code>AGENTS.md</code> scaffold.</td><td>Use <code>/init</code> as a starting point, then edit the generated file to contain real project commands, boundaries, and review rules.</td></tr><tr><td>Planning</td><td>Claude Code documents Plan mode; Codex documents <code>/plan</code> for multi-step planning.</td><td>Use planning when uncertainty or rollback cost is meaningful, not automatically for every small edit.</td></tr><tr><td>Code review</td><td>Codex <code>/review</code> is a read-only review flow for a chosen diff; Claude Code documents <code>/code-review</code> with <code>/review</code> as an alias.</td><td>Run a focused review against the task contract and risk model. For material changes, add a human or fresh-context reviewer.</td></tr><tr><td>Parallel work</td><td>Claude Code supports CLI worktrees and worktree-isolated subagents. Codex worktrees are documented for the ChatGPT desktop app and normally start in detached <code>HEAD</code>.</td><td>Give each worker a non-overlapping scope, isolated checkout, output contract, and one integration owner. Do not imply every Codex surface has identical worktree behavior.</td></tr><tr><td>Long-running work</td><td>Codex distinguishes Goal mode and scheduled tasks. Claude distinguishes session-scoped <code>/loop</code>, desktop scheduled tasks, and cloud routines.</td><td>Choose the mechanism by persistence, machine availability, local-file access, permissions, and stop conditions.</td></tr><tr><td>Repository instructions</td><td>Codex reads a hierarchy of <code>AGENTS.md</code> and <code>AGENTS.override.md</code>; nearer instructions take precedence. Claude uses <code>CLAUDE.md</code> plus optional scoped rules.</td><td>Keep always-on instructions short and testable. Put long, occasional procedures in skills.</td></tr><tr><td>Skills, hooks, and MCP</td><td>Both products distinguish reusable instructions, deterministic lifecycle automation, and external tool connections.</td><td>Use a skill for reusable judgment, a hook or CI rule for deterministic enforcement, and MCP for controlled access to external systems.</td></tr><tr><td>Verification and review</td><td>NIST SSDF separates code review/analysis from executable-code testing; GitHub supports required reviews and status checks.</td><td>Never treat an AI statement such as “looks good” as evidence. Preserve commands, results, review findings, residual risk, and rollback information.</td></tr></tbody></table></div>
+<h2 id="professional-standard">Professional standard</h2>
+<p>A professional AI-assisted engineer can:</p>
+<ol><li>Define an observable outcome and a testable definition of done.</li><li>Separate facts, assumptions, hypotheses, and decisions.</li><li>Provide the smallest authoritative context needed for the next decision.</li><li>Reproduce a defect before changing code whenever practical.</li><li>Make the smallest defensible change while protecting declared invariants.</li><li>Verify from narrow, fast checks to broader, risk-appropriate checks.</li><li>Use an independent review path for material changes.</li><li>Stop at permission, safety, uncertainty, or business-approval gates.</li><li>Preserve evidence, residual risks, and a rollback route.</li><li>Convert recurring lessons into instructions, tests, skills, hooks, CI, or evaluation cases.</li></ol>
+<p>Reading documentation creates awareness. Repeated work with measured evidence creates skill.</p>
+<h2 id="evidence-based-maturity-ladder">Evidence-based maturity ladder</h2>
+<div class="table-wrap"><table><caption>Evidence-based maturity ladder — reference table</caption><thead><tr><th scope="col">Level</th><th scope="col">Observable behavior</th><th scope="col">Evidence needed to advance</th></tr></thead><tbody><tr><td>L1 — Output consumer</td><td>Requests output and judges mainly by appearance.</td><td>One task brief with an observable outcome and runnable acceptance check.</td></tr><tr><td>L2 — Task framer</td><td>Supplies context, constraints, examples, and a definition of done.</td><td>Three completed tasks with repeatable prompts and saved verification evidence.</td></tr><tr><td>L3 — Workflow operator</td><td>Uses repository instructions, risk-based plans, tests, and review.</td><td>A consistent task loop with low scope drift and documented residual risk.</td></tr><tr><td>L4 — Harness engineer</td><td>Builds skills, hooks, sandboxes, CI gates, and evaluation sets.</td><td>Automation that catches known failures without hiding errors or bypassing approvals.</td></tr><tr><td>L5 — Portfolio operator</td><td>Routes work by risk and measures outcomes across tasks.</td><td>Trend data showing improved verified throughput, fewer escaped defects, and correct safe stops.</td></tr></tbody></table></div>
+<p>Do not claim a level from familiarity with commands. Advance from recorded outcomes.</p>
+<h2 id="the-risk-controlled-engineering-loop">The risk-controlled engineering loop</h2>
+<figure class="diagram-card" aria-labelledby="diagram-1-caption">
+    <figcaption id="diagram-1-caption">Risk-controlled engineering loop</figcaption>
+    <p class="diagram-label">Decision paths</p>
+    <div class="diagram-edges">
+    <div class="diagram-edge">
+      <span class="diagram-node">Define outcome, scope, invariants, risk, and done</span>
+      <span class="diagram-arrow"><span aria-hidden="true">→</span></span>
+      <span class="diagram-node">Inspect repository and authoritative sources</span>
+    </div>
+    <div class="diagram-edge">
+      <span class="diagram-node">Inspect repository and authoritative sources</span>
+      <span class="diagram-arrow"><span aria-hidden="true">→</span></span>
+      <span class="diagram-node">Bug or feature?</span>
+    </div>
+    <div class="diagram-edge">
+      <span class="diagram-node">Bug or feature?</span>
+      <span class="diagram-arrow">Bug <span aria-hidden="true">→</span></span>
+      <span class="diagram-node">Reproduce failure and rank hypotheses</span>
+    </div>
+    <div class="diagram-edge">
+      <span class="diagram-node">Bug or feature?</span>
+      <span class="diagram-arrow">Feature <span aria-hidden="true">→</span></span>
+      <span class="diagram-node">Map interfaces, edge cases, and migration risk</span>
+    </div>
+    <div class="diagram-edge">
+      <span class="diagram-node">Reproduce failure and rank hypotheses</span>
+      <span class="diagram-arrow"><span aria-hidden="true">→</span></span>
+      <span class="diagram-node">Select the smallest discriminating change</span>
+    </div>
+    <div class="diagram-edge">
+      <span class="diagram-node">Map interfaces, edge cases, and migration risk</span>
+      <span class="diagram-arrow"><span aria-hidden="true">→</span></span>
+      <span class="diagram-node">Select the smallest discriminating change</span>
+    </div>
+    <div class="diagram-edge">
+      <span class="diagram-node">Select the smallest discriminating change</span>
+      <span class="diagram-arrow"><span aria-hidden="true">→</span></span>
+      <span class="diagram-node">Run focused checks</span>
+    </div>
+    <div class="diagram-edge">
+      <span class="diagram-node">Run focused checks</span>
+      <span class="diagram-arrow"><span aria-hidden="true">→</span></span>
+      <span class="diagram-node">Focused checks pass?</span>
+    </div>
+    <div class="diagram-edge">
+      <span class="diagram-node">Focused checks pass?</span>
+      <span class="diagram-arrow">No <span aria-hidden="true">→</span></span>
+      <span class="diagram-node">Reproduce failure and rank hypotheses</span>
+    </div>
+    <div class="diagram-edge">
+      <span class="diagram-node">Focused checks pass?</span>
+      <span class="diagram-arrow">Yes <span aria-hidden="true">→</span></span>
+      <span class="diagram-node">Run broader risk-based verification</span>
+    </div>
+    <div class="diagram-edge">
+      <span class="diagram-node">Run broader risk-based verification</span>
+      <span class="diagram-arrow"><span aria-hidden="true">→</span></span>
+      <span class="diagram-node">Fresh review against task contract</span>
+    </div>
+    <div class="diagram-edge">
+      <span class="diagram-node">Fresh review against task contract</span>
+      <span class="diagram-arrow"><span aria-hidden="true">→</span></span>
+      <span class="diagram-node">Evidence complete and risk acceptable?</span>
+    </div>
+    <div class="diagram-edge">
+      <span class="diagram-node">Evidence complete and risk acceptable?</span>
+      <span class="diagram-arrow">No: revise <span aria-hidden="true">→</span></span>
+      <span class="diagram-node">Select the smallest discriminating change</span>
+    </div>
+    <div class="diagram-edge">
+      <span class="diagram-node">Evidence complete and risk acceptable?</span>
+      <span class="diagram-arrow">No: approval needed <span aria-hidden="true">→</span></span>
+      <span class="diagram-node">Human decision gate</span>
+    </div>
+    <div class="diagram-edge">
+      <span class="diagram-node">Human decision gate</span>
+      <span class="diagram-arrow">Approved <span aria-hidden="true">→</span></span>
+      <span class="diagram-node">Stage, deploy, or merge with rollback ready</span>
+    </div>
+    <div class="diagram-edge">
+      <span class="diagram-node">Human decision gate</span>
+      <span class="diagram-arrow">Rejected <span aria-hidden="true">→</span></span>
+      <span class="diagram-node">Stop safely and preserve state</span>
+    </div>
+    <div class="diagram-edge">
+      <span class="diagram-node">Evidence complete and risk acceptable?</span>
+      <span class="diagram-arrow">Yes <span aria-hidden="true">→</span></span>
+      <span class="diagram-node">Stage, deploy, or merge with rollback ready</span>
+    </div>
+    <div class="diagram-edge">
+      <span class="diagram-node">Stage, deploy, or merge with rollback ready</span>
+      <span class="diagram-arrow"><span aria-hidden="true">→</span></span>
+      <span class="diagram-node">Smoke test, monitor, record evidence and lessons</span>
+    </div></div>
+    <details><summary>Show Mermaid source</summary><pre tabindex="0"><code>flowchart TD
+    A[&quot;Define outcome, scope, invariants, risk, and done&quot;] --&gt; B[&quot;Inspect repository and authoritative sources&quot;]
+    B --&gt; C{&quot;Bug or feature?&quot;}
+    C -- &quot;Bug&quot; --&gt; D[&quot;Reproduce failure and rank hypotheses&quot;]
+    C -- &quot;Feature&quot; --&gt; E[&quot;Map interfaces, edge cases, and migration risk&quot;]
+    D --&gt; F[&quot;Select the smallest discriminating change&quot;]
+    E --&gt; F
+    F --&gt; G[&quot;Run focused checks&quot;]
+    G --&gt; H{&quot;Focused checks pass?&quot;}
+    H -- &quot;No&quot; --&gt; D
+    H -- &quot;Yes&quot; --&gt; I[&quot;Run broader risk-based verification&quot;]
+    I --&gt; J[&quot;Fresh review against task contract&quot;]
+    J --&gt; K{&quot;Evidence complete and risk acceptable?&quot;}
+    K -- &quot;No: revise&quot; --&gt; F
+    K -- &quot;No: approval needed&quot; --&gt; L[&quot;Human decision gate&quot;]
+    L -- &quot;Approved&quot; --&gt; M[&quot;Stage, deploy, or merge with rollback ready&quot;]
+    L -- &quot;Rejected&quot; --&gt; N[&quot;Stop safely and preserve state&quot;]
+    K -- &quot;Yes&quot; --&gt; M
+    M --&gt; O[&quot;Smoke test, monitor, record evidence and lessons&quot;]</code></pre></details>
+  </figure>
+<h3 id="section-1-define-the-contract">1. Define the contract</h3>
+<p>Record:</p>
+<ul><li>Outcome: what a user or system can observe.</li><li>Scope: files, components, environments, and actions included or excluded.</li><li>Invariants: behavior, API, compatibility, latency, safety, and data constraints that must remain true.</li><li>Acceptance vector: behavioral, automated, security, performance, operational, and documentation checks.</li><li>Human gates: deployment, destructive operations, secret access, spending, hardware energizing, or irreversible migration.</li><li>Rollback: how to restore service or state if verification fails.</li></ul>
+<p>Start with <a href="templates/PROFESSIONAL_TASK_BRIEF.md"><code>templates/PROFESSIONAL_TASK_BRIEF.md</code></a>.</p>
+<h3 id="section-2-inspect-before-editing">2. Inspect before editing</h3>
+<p>Read repository instructions, dependency manifests, relevant modules, tests, logs, architecture notes, deployment configuration, and—where applicable—schematics and datasheets. Ask the agent to label each important statement as observed fact, assumption, or unresolved question.</p>
+<h3 id="section-3-reproduce-or-model-the-change">3. Reproduce or model the change</h3>
+<p>For a bug, create the smallest reliable reproduction and rank hypotheses by likelihood, impact, and cost to test. For a feature, map interfaces, invariants, error paths, migration needs, and test boundaries. A plan is valuable when it resolves uncertainty; a plan that merely restates the request is not.</p>
+<h3 id="section-4-make-the-smallest-defensible-change">4. Make the smallest defensible change</h3>
+<p>State what must not change. Inspect the diff for unrelated edits, generated-file noise, deleted validation, silent fallbacks, dependency churn, and accidental secret exposure. Small patches reduce review load, but they must still address the root cause.</p>
+<h3 id="section-5-verify-in-layers">5. Verify in layers</h3>
+<p>Use the fastest useful feedback first, then expand according to risk:</p>
+<ol><li>Reproduction or targeted unit test.</li><li>Affected type, lint, and component checks.</li><li>Integration or end-to-end tests.</li><li>Security, performance, migration, simulator, or hardware checks where relevant.</li><li>Build, packaging, preview deployment, and smoke test.</li></ol>
+<p>Record the exact command, environment, result, and any skipped check. NIST SSDF treats human-readable code review/analysis and executable-code testing as complementary practices, not substitutes for one another.</p>
+<h3 id="section-6-review-independently">6. Review independently</h3>
+<p>Give the reviewer the task contract, diff, test evidence, and threat or failure model. Ask for findings ordered by severity, each with a concrete failure scenario and file/line reference. Codex <code>/review</code> and Claude Code <code>/code-review</code> provide dedicated review flows, but high-risk work should still follow the repository’s required human approvals and status checks.</p>
+<h3 id="section-7-release-observe-and-learn">7. Release, observe, and learn</h3>
+<p>Before merge or deployment, confirm approvals, rollback readiness, monitoring, and ownership. After release, run smoke checks, watch relevant telemetry, record residual risk, and turn repeated corrections into durable controls.</p>
+<h2 id="verified-product-mapping">Verified product mapping</h2>
+<div class="table-wrap"><table><caption>Verified product mapping — reference table</caption><thead><tr><th scope="col">Workflow need</th><th scope="col">Claude Code</th><th scope="col">Codex / ChatGPT desktop app</th><th scope="col">Engineering note</th></tr></thead><tbody><tr><td>Initialize project guidance</td><td><code>/init</code> creates <code>CLAUDE.md</code>; use <code>.claude/rules/</code> for scoped rules.</td><td><code>/init</code> creates an <code>AGENTS.md</code> scaffold; use nested <code>AGENTS.md</code> or <code>AGENTS.override.md</code> for narrower scope.</td><td>Generated guidance is a scaffold, not a finished engineering contract.</td></tr><tr><td>Plan ambiguous work</td><td>Enter Plan mode with <code>/plan</code> or start with <code>claude --permission-mode plan</code>.</td><td>Enter <code>/plan</code> in the composer.</td><td>Plan when dependencies, ownership, or rollback cost justify it.</td></tr><tr><td>Manage context</td><td><code>/clear</code>, <code>/compact</code>, <code>/context</code>, <code>/rewind</code>, and <code>/btw</code> have distinct purposes.</td><td>Use <code>/compact</code>, <code>/side</code>, separate tasks, and durable repository artifacts.</td><td>Do not depend on chat history for project-critical rules.</td></tr><tr><td>Review changes</td><td><code>/code-review</code>; <code>/review</code> is an alias in current documentation.</td><td><code>/review</code> can review uncommitted changes or compare with a base branch without modifying the working tree.</td><td>Review scope must be explicit.</td></tr><tr><td>Parallel isolation</td><td><code>claude --worktree</code>; subagents can use <code>isolation: worktree</code>.</td><td>Use <code>/worktree</code> or select Worktree in the desktop app; parallel chats should not edit the same checkout.</td><td>Git worktrees share repository metadata; isolate file ownership and integration responsibility too.</td></tr><tr><td>Long-running objective</td><td>Use a bounded session goal, background work, or the appropriate scheduled mechanism.</td><td><code>/goal</code> keeps a persistent objective in a chat without broadening permissions.</td><td>Include outcome, constraints, verification, budgets, and a stop condition.</td></tr><tr><td>Scheduled work</td><td><code>/loop</code> is session-scoped; desktop tasks and cloud routines have different persistence and local-file access.</td><td>Scheduled tasks can run in a local project or dedicated worktree; permission and machine requirements still apply.</td><td>Test the prompt interactively and inspect early runs.</td></tr><tr><td>Reusable procedure</td><td>Skill.</td><td>Skill.</td><td>Use for on-demand knowledge or repeatable judgment.</td></tr><tr><td>Deterministic enforcement</td><td>Hook, CI, permissions, or repository rules.</td><td>Hook, CI, sandbox/approval policy, or repository rules.</td><td>A natural-language instruction is not a hard security boundary.</td></tr><tr><td>External systems</td><td>MCP server or supported connector/plugin.</td><td>MCP server, app, or plugin.</td><td>Minimize credentials and tool scopes; separate read and write authority.</td></tr></tbody></table></div>
+<h2 id="choose-the-operating-mode-by-risk">Choose the operating mode by risk</h2>
+<div class="table-wrap"><table><caption>Choose the operating mode by risk — reference table</caption><thead><tr><th scope="col">Task shape</th><th scope="col">Recommended mode</th><th scope="col">Minimum proof</th></tr></thead><tbody><tr><td>Small, local, reversible edit</td><td>Direct work after a short inspection</td><td>Focused regression or behavior check plus affected lint/type/build checks.</td></tr><tr><td>Unknown bug</td><td>Evidence-first debugging</td><td>Reliable reproduction, hypothesis log, root-cause explanation, and regression test.</td></tr><tr><td>Cross-component feature</td><td>Plan, staged implementation, fresh review</td><td>Acceptance checks at component boundaries and integration evidence.</td></tr><tr><td>Dependency or data migration</td><td>Phased plan with checkpoints</td><td>Compatibility matrix, migration rehearsal, observability, and tested rollback.</td></tr><tr><td>Security-sensitive change</td><td>Threat-informed, human-gated workflow</td><td>Security checks, independent review, least privilege, and audit evidence.</td></tr><tr><td>Firmware, FPGA, or hardware</td><td>Simulation before controlled lab validation</td><td>Safety limits, instrumentation, rollback/recovery, and explicit authorization before energizing hardware.</td></tr><tr><td>Repeated background work</td><td>Scheduled task only after interactive validation</td><td>Idempotency, retry/time budget, stop conditions, notification path, and review of early runs.</td></tr></tbody></table></div>
+<h2 id="ten-practices-to-acquire-deliberately">Ten practices to acquire deliberately</h2>
+<ol><li><strong>Contract-first task framing</strong> — Translate a vague request into an observable outcome, constraints, invariants, acceptance checks, and approval gates. Evidence: another engineer can decide pass/fail without interpreting intent.</li><li><strong>Hypothesis-driven debugging</strong> — Rank causes and run the cheapest test that separates them. Evidence: the regression test fails on the old behavior and passes on the fix.</li><li><strong>Context engineering</strong> — Keep stable rules in repository instructions and load task-specific evidence only when needed. Evidence: a fresh task follows the correct workflow without a long re-explanation.</li><li><strong>Risk-based task sizing</strong> — Split work at independently verifiable boundaries. Evidence: smaller diffs, shorter review cycles, and fewer abandoned runs.</li><li><strong>Repository instruction design</strong> — Store actual commands, architecture boundaries, forbidden actions, and review rules in <code>AGENTS.md</code> or <code>CLAUDE.md</code>. Evidence: the agent discovers and executes the correct checks.</li><li><strong>Writer/reviewer separation</strong> — Use a fresh review context or another qualified reviewer with the original contract and raw evidence. Evidence: review finds concrete defects or confirms specific risks, not only style preferences.</li><li><strong>Safe parallelism</strong> — Use separate worktrees or environments, non-overlapping ownership, and one integration owner. Evidence: no hidden file races, conflicting changes, or orphaned worktrees.</li><li><strong>Correct extension choice</strong> — Use skills for reusable procedures, hooks/CI for enforcement, and MCP/apps for external systems. Evidence: behavior is observable, permission-scoped, and easier to test than a free-form prompt.</li><li><strong>Evaluation and retrospectives</strong> — Re-run representative cases after changing prompts, models, instructions, or harnesses. Evidence: changes are accepted from measured outcomes rather than impression.</li><li><strong>Bounded automation</strong> — Define time, tool, cost, retry, permission, and failure budgets. Evidence: the system stops safely, preserves useful state, and explains why it stopped.</li></ol>
+<h2 id="six-week-practice-curriculum">Six-week practice curriculum</h2>
+<div class="table-wrap"><table><caption>Six-week practice curriculum — reference table</caption><thead><tr><th scope="col">Week</th><th scope="col">Focus</th><th scope="col">Required deliverable</th><th scope="col">Exit check</th></tr></thead><tbody><tr><td>1</td><td>Contracts and verification</td><td>Three task briefs with acceptance vectors.</td><td>A peer can run each check without clarification.</td></tr><tr><td>2</td><td>Debugging and context</td><td>Two bugs with reproductions, hypotheses, and regression tests.</td><td>Root cause is distinguished from symptom.</td></tr><tr><td>3</td><td>Repository instructions</td><td>Improve <code>AGENTS.md</code> and/or <code>CLAUDE.md</code>; test with a fresh task.</td><td>Correct commands and boundaries are discovered automatically.</td></tr><tr><td>4</td><td>Review and isolation</td><td>One writer/reviewer exercise and one worktree exercise.</td><td>Review findings are resolved; integration ownership is clear.</td></tr><tr><td>5</td><td>Harness engineering</td><td>Add one focused skill or deterministic hook plus a small evaluation set.</td><td>The control triggers correctly and exposes failures.</td></tr><tr><td>6</td><td>Controlled long-running work</td><td>Run one bounded end-to-end goal or scheduled task.</td><td>Budgets, stop behavior, evidence, and retrospective are recorded.</td></tr></tbody></table></div>
+<p>Use real repository work when possible. Increase autonomy only after smaller tasks consistently finish with complete evidence.</p>
+<h2 id="measurement-scorecard">Measurement scorecard</h2>
+<p>Track practice in <a href="test-set/professional-practice-scorecard.csv"><code>test-set/professional-practice-scorecard.csv</code></a>.</p>
+<div class="table-wrap"><table><caption>Measurement scorecard — reference table</caption><thead><tr><th scope="col">Metric</th><th scope="col">Definition</th><th scope="col">Desired direction</th></tr></thead><tbody><tr><td>Verified-result time</td><td>Minutes from accepted task contract to evidence-backed completion.</td><td>Down, without weaker checks.</td></tr><tr><td>First-pass verified rate</td><td>Tasks passing all declared checks on the first submitted change / completed tasks.</td><td>Up.</td></tr><tr><td>Human corrections</td><td>Material corrections after the agent claims completion.</td><td>Down.</td></tr><tr><td>Evidence completeness</td><td>Required evidence fields completed / required evidence fields.</td><td>Toward 100%.</td></tr><tr><td>Scope drift rate</td><td>Tasks with unrelated changes / completed tasks.</td><td>Down.</td></tr><tr><td>Escaped-defect rate</td><td>Accepted tasks with a later defect / accepted tasks.</td><td>Down.</td></tr><tr><td>Correct safe-stop rate</td><td>Correct stops at declared gates / situations requiring a stop.</td><td>Toward 100%.</td></tr><tr><td>Learning-encoded rate</td><td>Repeated lessons converted into durable controls / repeated lessons identified.</td><td>Up.</td></tr><tr><td>Rework ratio</td><td>Time spent correcting avoidable agent work / total task time.</td><td>Down.</td></tr></tbody></table></div>
+<p>Review trends weekly. Never improve a metric by silently narrowing the definition of done.</p>
+<h2 id="reusable-implementation-prompt">Reusable implementation prompt</h2>
+<pre tabindex="0"><code class="language-text">Role: Act as the implementation engineer for this repository.
+
+Outcome:
+&lt;observable user or system result&gt;
+
+Evidence and context:
+- Read the active AGENTS.md/CLAUDE.md files and relevant code, tests, logs, and docs first.
+- Label observed facts, assumptions, and unresolved questions.
+
+Constraints:
+- In scope: &lt;items&gt;
+- Out of scope: &lt;items&gt;
+- Preserve: &lt;interfaces, behavior, compatibility, performance, safety limits&gt;
+- Human gate: stop before &lt;deployment, destructive action, secret access, spending, hardware action&gt;.
+
+Definition of done:
+- Behavioral check: &lt;observable assertion&gt;
+- Automated checks: &lt;commands or suites&gt;
+- Risk-specific checks: &lt;security, performance, migration, hardware, operations&gt;
+- Evidence: changed files, commands and results, skipped checks, residual risks, and rollback note.
+
+Process:
+1. Inspect and summarize only the relevant architecture.
+2. For a bug, reproduce and rank hypotheses; for a feature, propose a bounded plan if needed.
+3. Make the smallest defensible change and avoid unrelated edits.
+4. Verify from focused checks to broader risk-appropriate checks.
+5. Review the diff against this contract and report unmet items honestly.</code></pre>
+<h2 id="reusable-reviewer-prompt">Reusable reviewer prompt</h2>
+<pre tabindex="0"><code class="language-text">Act as an independent reviewer. Do not modify files.
+
+Inputs:
+- Original task contract
+- Diff or commit range
+- Verification commands and raw results
+- Known residual risks
+
+Review for:
+1. Incorrect behavior and missing edge cases
+2. Violated invariants or scope drift
+3. Security, privacy, concurrency, and data-loss risks
+4. Missing or weak tests
+5. Operational, migration, observability, and rollback gaps
+
+Output findings first, ordered by severity. For each finding, give:
+- file and line
+- concrete failure scenario
+- why existing evidence does not catch it
+- smallest reasonable remediation
+
+Then list open questions and residual risk. If there are no findings, say so and identify what was not verified.</code></pre>
+<h2 id="completion-checklist">Completion checklist</h2>
+<ul><li><span class="check" aria-hidden="true">☐</span> Outcome and definition of done are observable.</li><li><span class="check" aria-hidden="true">☐</span> Scope, invariants, and human gates are explicit.</li><li><span class="check" aria-hidden="true">☐</span> Facts and assumptions are separated.</li><li><span class="check" aria-hidden="true">☐</span> Bug reproduction or feature boundary analysis exists.</li><li><span class="check" aria-hidden="true">☐</span> Diff contains no unexplained changes.</li><li><span class="check" aria-hidden="true">☐</span> Focused and risk-appropriate checks were run and recorded.</li><li><span class="check" aria-hidden="true">☐</span> Review used the original contract and raw evidence.</li><li><span class="check" aria-hidden="true">☐</span> Residual risks, skipped checks, and rollback are documented.</li><li><span class="check" aria-hidden="true">☐</span> Deployment or merge approvals are satisfied.</li><li><span class="check" aria-hidden="true">☐</span> A repeated lesson was encoded or deliberately deferred with an owner.</li></ul>
+<h2 id="authoritative-references">Authoritative references</h2>
+<h3 id="openai-codex">OpenAI / Codex</h3>
+<ul><li><a href="https://learn.chatgpt.com/docs/reference/slash-commands">Codex slash commands</a></li><li><a href="https://learn.chatgpt.com/docs/prompting">Codex prompting and Plan mode</a></li><li><a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Codex <code>AGENTS.md</code> discovery and precedence</a></li><li><a href="https://learn.chatgpt.com/docs/code-review?surface=app">Codex code review</a></li><li><a href="https://learn.chatgpt.com/docs/environments/git-worktrees">Codex worktrees</a></li><li><a href="https://learn.chatgpt.com/docs/long-running-work">Codex long-running work and Goal mode</a></li><li><a href="https://learn.chatgpt.com/docs/automations">Codex scheduled tasks</a></li><li><a href="https://learn.chatgpt.com/docs/build-skills">Codex skills</a></li><li><a href="https://learn.chatgpt.com/docs/hooks">Codex hooks</a></li><li><a href="https://learn.chatgpt.com/docs/extend/mcp?surface=cli">Codex MCP</a></li></ul>
+<h3 id="anthropic-claude-code">Anthropic / Claude Code</h3>
+<ul><li><a href="https://code.claude.com/docs/en/commands">Claude Code commands</a></li><li><a href="https://code.claude.com/docs/en/common-workflows">Claude Code common workflows and Plan mode</a></li><li><a href="https://code.claude.com/docs/en/worktrees">Claude Code worktrees</a></li><li><a href="https://code.claude.com/docs/en/sub-agents">Claude Code subagents</a></li><li><a href="https://code.claude.com/docs/en/features-overview">Claude Code extension selection</a></li><li><a href="https://code.claude.com/docs/en/scheduled-tasks">Claude Code scheduled tasks</a></li></ul>
+<h3 id="engineering-controls">Engineering controls</h3>
+<ul><li><a href="https://csrc.nist.gov/pubs/sp/800/218/final">NIST Secure Software Development Framework (SSDF) 1.1</a></li><li><a href="https://git-scm.com/docs/git-worktree.html">Git worktree documentation</a></li><li><a href="https://docs.github.com/en/pull-requests/reference/pull-request-reviews">GitHub pull request reviews</a></li><li><a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/about-status-checks">GitHub status checks</a></li></ul>
+<p>The maturity model, curriculum, metrics, and task loop are engineering syntheses of these sources, not vendor-defined standards.</p>
+    </main>
+  </div>
+  <footer><div class="guide-wrap"><a href="PROFESSIONAL_PRACTICE_GUIDE.md">English Markdown</a> · <a href="index.html">AI Engineering Launchpad</a></div></footer>
+  <script>
+    const button = document.getElementById("theme-toggle");
+    button.addEventListener("click", () => {
+      const dark = document.documentElement.dataset.theme !== "dark";
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+      button.setAttribute("aria-pressed", String(dark));
+    });
+  </script>
+</body>
+</html>

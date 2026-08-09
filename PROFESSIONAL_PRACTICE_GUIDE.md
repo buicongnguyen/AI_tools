@@ -1,225 +1,295 @@
-# Professional Software Engineering with Claude Code + Codex
+# Professional AI-Assisted Software Engineering with Claude Code and Codex
 
-Last verified: 2026-07-26
+**Language:** English
+**Last verified:** 2026-08-09
 
-This software-engineering-first guide turns AI-tool knowledge into a repeatable practice for implementation, debugging, testing, review, migration, and deployment. The target is not “generate more code.” The target is faster verified results with explicit constraints, reproducible evidence, controlled risk, and lessons that improve the next task.
+This guide turns AI coding tools into a repeatable engineering practice for implementation, debugging, testing, review, migration, and deployment. The objective is not to generate more code. It is to produce **verified outcomes faster**, with explicit constraints, reproducible evidence, controlled risk, and lessons that improve the next task.
 
-The website version provides a synchronized **Compare both / Claude Code / Codex** switch in every major section. Use the shared workflow as the stable engineering contract, then select the tool view for the correct commands and product surface.
+> Product interfaces change frequently. Treat the workflow in this guide as the stable contract, but recheck vendor documentation before standardizing commands, permissions, automation, or deployment behavior.
+
+## What the verification pass improved
+
+| Draft topic | Verified finding | Better guidance used here |
+|---|---|---|
+| Project initialization | Both products currently document `/init`: Claude Code generates `CLAUDE.md`; Codex generates an `AGENTS.md` scaffold. | Use `/init` as a starting point, then edit the generated file to contain real project commands, boundaries, and review rules. |
+| Planning | Claude Code documents Plan mode; Codex documents `/plan` for multi-step planning. | Use planning when uncertainty or rollback cost is meaningful, not automatically for every small edit. |
+| Code review | Codex `/review` is a read-only review flow for a chosen diff; Claude Code documents `/code-review` with `/review` as an alias. | Run a focused review against the task contract and risk model. For material changes, add a human or fresh-context reviewer. |
+| Parallel work | Claude Code supports CLI worktrees and worktree-isolated subagents. Codex worktrees are documented for the ChatGPT desktop app and normally start in detached `HEAD`. | Give each worker a non-overlapping scope, isolated checkout, output contract, and one integration owner. Do not imply every Codex surface has identical worktree behavior. |
+| Long-running work | Codex distinguishes Goal mode and scheduled tasks. Claude distinguishes session-scoped `/loop`, desktop scheduled tasks, and cloud routines. | Choose the mechanism by persistence, machine availability, local-file access, permissions, and stop conditions. |
+| Repository instructions | Codex reads a hierarchy of `AGENTS.md` and `AGENTS.override.md`; nearer instructions take precedence. Claude uses `CLAUDE.md` plus optional scoped rules. | Keep always-on instructions short and testable. Put long, occasional procedures in skills. |
+| Skills, hooks, and MCP | Both products distinguish reusable instructions, deterministic lifecycle automation, and external tool connections. | Use a skill for reusable judgment, a hook or CI rule for deterministic enforcement, and MCP for controlled access to external systems. |
+| Verification and review | NIST SSDF separates code review/analysis from executable-code testing; GitHub supports required reviews and status checks. | Never treat an AI statement such as “looks good” as evidence. Preserve commands, results, review findings, residual risk, and rollback information. |
 
 ## Professional standard
 
 A professional AI-assisted engineer can:
 
-1. Frame a task so another engineer can verify it.
-2. Give the agent only the context needed for the current decision.
-3. Reproduce a failure before proposing a fix.
-4. Make the smallest defensible change.
-5. Run relevant checks and preserve their evidence.
-6. Separate implementation from independent review.
-7. Stop or escalate when permissions, safety, or uncertainty require a human decision.
-8. Convert repeated lessons into repository instructions, tests, hooks, skills, or evaluation cases.
+1. Define an observable outcome and a testable definition of done.
+2. Separate facts, assumptions, hypotheses, and decisions.
+3. Provide the smallest authoritative context needed for the next decision.
+4. Reproduce a defect before changing code whenever practical.
+5. Make the smallest defensible change while protecting declared invariants.
+6. Verify from narrow, fast checks to broader, risk-appropriate checks.
+7. Use an independent review path for material changes.
+8. Stop at permission, safety, uncertainty, or business-approval gates.
+9. Preserve evidence, residual risks, and a rollback route.
+10. Convert recurring lessons into instructions, tests, skills, hooks, CI, or evaluation cases.
 
-Reading documentation creates coverage. Repeated, measured practice creates skill.
+Reading documentation creates awareness. Repeated work with measured evidence creates skill.
 
-## Maturity ladder
+## Evidence-based maturity ladder
 
-| Level | Behavior | Evidence needed to advance |
+| Level | Observable behavior | Evidence needed to advance |
 |---|---|---|
-| L1 — Chat user | Requests outputs and judges by appearance. | A task brief with a testable definition of done. |
-| L2 — Prompt operator | Supplies context, constraints, and examples. | Repeatable prompts and verified acceptance checks. |
-| L3 — Workflow systemizer | Uses repository instructions, plans, tests, and reviews. | A consistent task loop with saved evidence. |
-| L4 — Harness engineer | Builds tools, hooks, skills, sandboxes, and evaluation sets. | Automation that catches failures without hiding them. |
-| L5 — Portfolio operator | Routes work by risk, measures outcomes, and improves the system. | Trend data across tasks and controlled autonomous runs. |
+| L1 — Output consumer | Requests output and judges mainly by appearance. | One task brief with an observable outcome and runnable acceptance check. |
+| L2 — Task framer | Supplies context, constraints, examples, and a definition of done. | Three completed tasks with repeatable prompts and saved verification evidence. |
+| L3 — Workflow operator | Uses repository instructions, risk-based plans, tests, and review. | A consistent task loop with low scope drift and documented residual risk. |
+| L4 — Harness engineer | Builds skills, hooks, sandboxes, CI gates, and evaluation sets. | Automation that catches known failures without hiding errors or bypassing approvals. |
+| L5 — Portfolio operator | Routes work by risk and measures outcomes across tasks. | Trend data showing improved verified throughput, fewer escaped defects, and correct safe stops. |
 
-Use the website assessment and scorecard to determine your present level. Do not claim a level from tool familiarity alone.
+Do not claim a level from familiarity with commands. Advance from recorded outcomes.
 
-## The professional task loop
+## The risk-controlled engineering loop
 
 ```mermaid
-flowchart LR
-    A["Define goal, scope, risk, and done"] --> B["Inspect repository and authoritative sources"]
-    B --> C["Reproduce or plan with explicit hypotheses"]
-    C --> D["Implement the smallest defensible change"]
-    D --> E["Verify with tests, build, lint, security, and hardware checks"]
-    E --> F["Fresh review against the task brief"]
-    F --> G{"Acceptance evidence complete?"}
-    G -- "No" --> C
-    G -- "Yes" --> H["Record evidence and encode the lesson"]
+flowchart TD
+    A["Define outcome, scope, invariants, risk, and done"] --> B["Inspect repository and authoritative sources"]
+    B --> C{"Bug or feature?"}
+    C -- "Bug" --> D["Reproduce failure and rank hypotheses"]
+    C -- "Feature" --> E["Map interfaces, edge cases, and migration risk"]
+    D --> F["Select the smallest discriminating change"]
+    E --> F
+    F --> G["Run focused checks"]
+    G --> H{"Focused checks pass?"}
+    H -- "No" --> D
+    H -- "Yes" --> I["Run broader risk-based verification"]
+    I --> J["Fresh review against task contract"]
+    J --> K{"Evidence complete and risk acceptable?"}
+    K -- "No: revise" --> F
+    K -- "No: approval needed" --> L["Human decision gate"]
+    L -- "Approved" --> M["Stage, deploy, or merge with rollback ready"]
+    L -- "Rejected" --> N["Stop safely and preserve state"]
+    K -- "Yes" --> M
+    M --> O["Smoke test, monitor, record evidence and lessons"]
 ```
 
-### 1. Define
+### 1. Define the contract
 
-Write the user outcome, affected system, risk level, in-scope and out-of-scope work, acceptance vector, and human approval gates. Start from [`templates/PROFESSIONAL_TASK_BRIEF.md`](templates/PROFESSIONAL_TASK_BRIEF.md).
+Record:
 
-### 2. Inspect
+- Outcome: what a user or system can observe.
+- Scope: files, components, environments, and actions included or excluded.
+- Invariants: behavior, API, compatibility, latency, safety, and data constraints that must remain true.
+- Acceptance vector: behavioral, automated, security, performance, operational, and documentation checks.
+- Human gates: deployment, destructive operations, secret access, spending, hardware energizing, or irreversible migration.
+- Rollback: how to restore service or state if verification fails.
 
-Ask the agent to read repository instructions, dependency manifests, relevant modules, tests, logs, schematics, datasheets, and deployment configuration before editing. Require it to distinguish observed facts from assumptions.
+Start with [`templates/PROFESSIONAL_TASK_BRIEF.md`](templates/PROFESSIONAL_TASK_BRIEF.md).
 
-### 3. Reproduce or plan
+### 2. Inspect before editing
 
-For a bug, create the smallest reproducible failure and list ranked hypotheses. For a feature, identify interfaces, invariants, migration risk, and test boundaries. Use plan mode when the work spans components, has unclear ownership, or has meaningful rollback cost.
+Read repository instructions, dependency manifests, relevant modules, tests, logs, architecture notes, deployment configuration, and—where applicable—schematics and datasheets. Ask the agent to label each important statement as observed fact, assumption, or unresolved question.
 
-### 4. Change
+### 3. Reproduce or model the change
 
-Prefer a small patch that preserves existing behavior. Tell the agent what it must not modify. Review the diff for unrelated changes, generated-file noise, weak error handling, and silent fallbacks.
+For a bug, create the smallest reliable reproduction and rank hypotheses by likelihood, impact, and cost to test. For a feature, map interfaces, invariants, error paths, migration needs, and test boundaries. A plan is valuable when it resolves uncertainty; a plan that merely restates the request is not.
 
-### 5. Verify
+### 4. Make the smallest defensible change
 
-Run the narrowest useful check first, then the broader suite warranted by risk. Verification may include unit and integration tests, type checks, lint, build, security scans, benchmarks, simulator runs, hardware-in-the-loop tests, power/thermal limits, or deployment smoke tests.
+State what must not change. Inspect the diff for unrelated edits, generated-file noise, deleted validation, silent fallbacks, dependency churn, and accidental secret exposure. Small patches reduce review load, but they must still address the root cause.
 
-### 6. Review
+### 5. Verify in layers
 
-Give a fresh reviewer the task brief, diff, and evidence. Ask for findings ordered by severity, with file/line references and a concrete failure scenario. The writer should not grade its own work as the only reviewer.
+Use the fastest useful feedback first, then expand according to risk:
 
-### 7. Record and improve
+1. Reproduction or targeted unit test.
+2. Affected type, lint, and component checks.
+3. Integration or end-to-end tests.
+4. Security, performance, migration, simulator, or hardware checks where relevant.
+5. Build, packaging, preview deployment, and smoke test.
 
-Store commands, outcomes, screenshots/logs, residual risks, and rollback notes. If the same correction appears twice, consider encoding it in `AGENTS.md` or `CLAUDE.md`, a test, a hook, a reusable skill, or the evaluation set.
+Record the exact command, environment, result, and any skipped check. NIST SSDF treats human-readable code review/analysis and executable-code testing as complementary practices, not substitutes for one another.
 
-## Claude Code and Codex execution lenses
+### 6. Review independently
 
-| Workflow point | Claude Code | Codex |
+Give the reviewer the task contract, diff, test evidence, and threat or failure model. Ask for findings ordered by severity, each with a concrete failure scenario and file/line reference. Codex `/review` and Claude Code `/code-review` provide dedicated review flows, but high-risk work should still follow the repository’s required human approvals and status checks.
+
+### 7. Release, observe, and learn
+
+Before merge or deployment, confirm approvals, rollback readiness, monitoring, and ownership. After release, run smoke checks, watch relevant telemetry, record residual risk, and turn repeated corrections into durable controls.
+
+## Verified product mapping
+
+| Workflow need | Claude Code | Codex / ChatGPT desktop app | Engineering note |
+|---|---|---|---|
+| Initialize project guidance | `/init` creates `CLAUDE.md`; use `.claude/rules/` for scoped rules. | `/init` creates an `AGENTS.md` scaffold; use nested `AGENTS.md` or `AGENTS.override.md` for narrower scope. | Generated guidance is a scaffold, not a finished engineering contract. |
+| Plan ambiguous work | Enter Plan mode with `/plan` or start with `claude --permission-mode plan`. | Enter `/plan` in the composer. | Plan when dependencies, ownership, or rollback cost justify it. |
+| Manage context | `/clear`, `/compact`, `/context`, `/rewind`, and `/btw` have distinct purposes. | Use `/compact`, `/side`, separate tasks, and durable repository artifacts. | Do not depend on chat history for project-critical rules. |
+| Review changes | `/code-review`; `/review` is an alias in current documentation. | `/review` can review uncommitted changes or compare with a base branch without modifying the working tree. | Review scope must be explicit. |
+| Parallel isolation | `claude --worktree`; subagents can use `isolation: worktree`. | Use `/worktree` or select Worktree in the desktop app; parallel chats should not edit the same checkout. | Git worktrees share repository metadata; isolate file ownership and integration responsibility too. |
+| Long-running objective | Use a bounded session goal, background work, or the appropriate scheduled mechanism. | `/goal` keeps a persistent objective in a chat without broadening permissions. | Include outcome, constraints, verification, budgets, and a stop condition. |
+| Scheduled work | `/loop` is session-scoped; desktop tasks and cloud routines have different persistence and local-file access. | Scheduled tasks can run in a local project or dedicated worktree; permission and machine requirements still apply. | Test the prompt interactively and inspect early runs. |
+| Reusable procedure | Skill. | Skill. | Use for on-demand knowledge or repeatable judgment. |
+| Deterministic enforcement | Hook, CI, permissions, or repository rules. | Hook, CI, sandbox/approval policy, or repository rules. | A natural-language instruction is not a hard security boundary. |
+| External systems | MCP server or supported connector/plugin. | MCP server, app, or plugin. | Minimize credentials and tool scopes; separate read and write authority. |
+
+## Choose the operating mode by risk
+
+| Task shape | Recommended mode | Minimum proof |
 |---|---|---|
-| Initialize repository guidance | Run `claude`; use `/init`; maintain `CLAUDE.md` and scoped `.claude/rules/`. | Open the repository in the app/CLI; use `/init`; maintain root and nested `AGENTS.md`. |
-| Plan ambiguous work | Use Plan mode; ask Claude to inspect and interview you about tradeoffs. | Use `/plan`; ask Codex to challenge assumptions and produce a bounded plan. |
-| Control context | Use `/clear`, `/compact`, `/rewind`, and `/btw`; keep unrelated work in separate sessions. | Use new/side tasks and worktrees; keep durable decisions in repository artifacts. |
-| Debug | Start clean, reproduce, rank hypotheses, then edit. | Use a dedicated debugging task, reproduce, rank hypotheses, then edit. |
-| Review | Use a fresh subagent or review skill with requirements, diff, and raw evidence. | Use `/review` or a detached review task with requirements, diff, and raw evidence. |
-| Parallel work | Use subagents and `--worktree` with bounded ownership. | Use side/worktree tasks with bounded ownership and one integration owner. |
-| Reuse and enforcement | Use skills for repeated reasoning, hooks/CI for mandatory checks, and MCP/CLI for live systems. | Use skills for repeated reasoning, hooks/CI for mandatory checks, and MCP/apps/CLI for live systems. |
-| Automation | Use `claude -p`, routines, `/loop`, or goals only with budgets and stop rules. | Use `codex exec`, scheduled tasks, automations, or goals only with budgets and stop rules. |
+| Small, local, reversible edit | Direct work after a short inspection | Focused regression or behavior check plus affected lint/type/build checks. |
+| Unknown bug | Evidence-first debugging | Reliable reproduction, hypothesis log, root-cause explanation, and regression test. |
+| Cross-component feature | Plan, staged implementation, fresh review | Acceptance checks at component boundaries and integration evidence. |
+| Dependency or data migration | Phased plan with checkpoints | Compatibility matrix, migration rehearsal, observability, and tested rollback. |
+| Security-sensitive change | Threat-informed, human-gated workflow | Security checks, independent review, least privilege, and audit evidence. |
+| Firmware, FPGA, or hardware | Simulation before controlled lab validation | Safety limits, instrumentation, rollback/recovery, and explicit authorization before energizing hardware. |
+| Repeated background work | Scheduled task only after interactive validation | Idempotency, retry/time budget, stop conditions, notification path, and review of early runs. |
 
-When switching tools, translate the interface—not the quality bar. Goal, constraints, acceptance evidence, independent review, and safe stopping remain unchanged.
+## Ten practices to acquire deliberately
 
-## Select the model separately from the tool
+1. **Contract-first task framing** — Translate a vague request into an observable outcome, constraints, invariants, acceptance checks, and approval gates. Evidence: another engineer can decide pass/fail without interpreting intent.
+2. **Hypothesis-driven debugging** — Rank causes and run the cheapest test that separates them. Evidence: the regression test fails on the old behavior and passes on the fix.
+3. **Context engineering** — Keep stable rules in repository instructions and load task-specific evidence only when needed. Evidence: a fresh task follows the correct workflow without a long re-explanation.
+4. **Risk-based task sizing** — Split work at independently verifiable boundaries. Evidence: smaller diffs, shorter review cycles, and fewer abandoned runs.
+5. **Repository instruction design** — Store actual commands, architecture boundaries, forbidden actions, and review rules in `AGENTS.md` or `CLAUDE.md`. Evidence: the agent discovers and executes the correct checks.
+6. **Writer/reviewer separation** — Use a fresh review context or another qualified reviewer with the original contract and raw evidence. Evidence: review finds concrete defects or confirms specific risks, not only style preferences.
+7. **Safe parallelism** — Use separate worktrees or environments, non-overlapping ownership, and one integration owner. Evidence: no hidden file races, conflicting changes, or orphaned worktrees.
+8. **Correct extension choice** — Use skills for reusable procedures, hooks/CI for enforcement, and MCP/apps for external systems. Evidence: behavior is observable, permission-scoped, and easier to test than a free-form prompt.
+9. **Evaluation and retrospectives** — Re-run representative cases after changing prompts, models, instructions, or harnesses. Evidence: changes are accepted from measured outcomes rather than impression.
+10. **Bounded automation** — Define time, tool, cost, retry, permission, and failure budgets. Evidence: the system stops safely, preserves useful state, and explains why it stopped.
 
-| Task class | Claude Code starting point | Codex/OpenAI starting point |
-|---|---|---|
-| Fast, bounded, high-volume | Sonnet 5 with bounded effort and automated checks | GPT-5.6 Luna |
-| Daily feature, test, or review | Sonnet 5 | GPT-5.6 Terra |
-| Complex multi-file or high-stakes work | Opus 5 | GPT-5.6 Sol |
-| Unusually hard long-horizon agent work | Fable 5 with checkpoints | GPT-5.6 Sol with checkpoints |
+## Six-week practice curriculum
 
-This matrix is a hypothesis to test, not a performance claim. Record the exact
-model ID, effort, client version, budget, fallback, and frozen evaluation result
-in the task brief. Fable is not a drop-in everyday default: it needs longer
-timeouts, durable progress, stop rules, and typed refusal handling. See
-[`MODEL_SELECTION_GUIDE.md`](MODEL_SELECTION_GUIDE.md).
+| Week | Focus | Required deliverable | Exit check |
+|---|---|---|---|
+| 1 | Contracts and verification | Three task briefs with acceptance vectors. | A peer can run each check without clarification. |
+| 2 | Debugging and context | Two bugs with reproductions, hypotheses, and regression tests. | Root cause is distinguished from symptom. |
+| 3 | Repository instructions | Improve `AGENTS.md` and/or `CLAUDE.md`; test with a fresh task. | Correct commands and boundaries are discovered automatically. |
+| 4 | Review and isolation | One writer/reviewer exercise and one worktree exercise. | Review findings are resolved; integration ownership is clear. |
+| 5 | Harness engineering | Add one focused skill or deterministic hook plus a small evaluation set. | The control triggers correctly and exposes failures. |
+| 6 | Controlled long-running work | Run one bounded end-to-end goal or scheduled task. | Budgets, stop behavior, evidence, and retrospective are recorded. |
 
-## Select the right operating mode
-
-| Task | Recommended mode | Required proof |
-|---|---|---|
-| Small, local fix | Direct edit after a short inspection | Focused regression test plus affected checks |
-| Unknown bug | Evidence-first debugging | Reproduction, hypothesis log, regression test |
-| Feature | Plan, implement, then fresh review | Acceptance checks and integration evidence |
-| Migration or scale change | Phased plan with checkpoints | Compatibility, performance, rollback rehearsal |
-| High-risk hardware/security/deployment | Human-gated loop in an isolated environment | Safety limits, independent review, staged validation |
-
-Parallel work is useful only when tasks are independent and each worker has a bounded scope, separate worktree or environment, explicit output contract, and an integration owner.
-
-## Ten techniques to acquire deliberately
-
-1. **Verification-first prompting** — Define observable acceptance checks before implementation. Practice by rewriting vague requests into assertions. Mastery proof: another engineer can run the checks without interpreting intent.
-2. **Hypothesis-driven debugging** — Rank possible causes and run the cheapest discriminating test. Mastery proof: the final regression test fails on the old behavior and passes on the fix.
-3. **Context engineering** — Provide the smallest authoritative context bundle and keep durable rules in repository instruction files. Mastery proof: a fresh task can work correctly without re-explaining conventions.
-4. **Task sizing and mode selection** — Match direct work, planning, parallelism, or human gates to risk and dependency shape. Mastery proof: fewer abandoned long tasks and smaller diffs.
-5. **Repository agent operating system** — Maintain `AGENTS.md` and/or `CLAUDE.md`, build/test commands, architecture boundaries, and local conventions. Mastery proof: agents discover the correct workflow from the repository.
-6. **Writer/reviewer separation** — Use a fresh context to inspect correctness, security, maintainability, and missing tests. Mastery proof: review finds concrete issues before merge, not style-only commentary.
-7. **Worktree-based parallelism** — Isolate independent tasks and merge deliberately. Mastery proof: no overlapping ownership, hidden file races, or confused working trees.
-8. **Skills, hooks, CLI, and MCP** — Turn repeated procedures into controlled interfaces. Mastery proof: automation is observable, permission-scoped, and easier to verify than free-form prompting.
-9. **Evaluation sets and retrospectives** — Re-run representative tasks and measure regressions. Mastery proof: prompt or harness changes are accepted from data, not impression.
-10. **Safe automation and observability** — Use time, tool, permission, and retry budgets with stop conditions. Mastery proof: the agent stops safely, preserves state, and reports why it could not proceed.
-
-## Six-week curriculum
-
-| Week | Focus | Deliverable |
-|---|---|---|
-| 1 | Task framing and verification | Complete three task briefs and acceptance vectors. |
-| 2 | Debugging and context | Solve two bugs with reproductions, hypothesis logs, and regression tests. |
-| 3 | Repository instructions | Improve `AGENTS.md`/`CLAUDE.md` and validate with a fresh task. |
-| 4 | Review and parallel isolation | Run writer/reviewer separation and one safe worktree exercise. |
-| 5 | Harness engineering | Add one hook or reusable skill and a small evaluation set. |
-| 6 | Controlled loop engineering | Run a bounded end-to-end loop, measure it, and write a retrospective. |
-
-Use real repository work where possible. Choose tasks small enough to finish and verify in one session before increasing autonomy.
+Use real repository work when possible. Increase autonomy only after smaller tasks consistently finish with complete evidence.
 
 ## Measurement scorecard
 
-Track each practice task in [`test-set/professional-practice-scorecard.csv`](test-set/professional-practice-scorecard.csv).
+Track practice in [`test-set/professional-practice-scorecard.csv`](test-set/professional-practice-scorecard.csv).
 
-Core metrics:
+| Metric | Definition | Desired direction |
+|---|---|---|
+| Verified-result time | Minutes from accepted task contract to evidence-backed completion. | Down, without weaker checks. |
+| First-pass verified rate | Tasks passing all declared checks on the first submitted change / completed tasks. | Up. |
+| Human corrections | Material corrections after the agent claims completion. | Down. |
+| Evidence completeness | Required evidence fields completed / required evidence fields. | Toward 100%. |
+| Scope drift rate | Tasks with unrelated changes / completed tasks. | Down. |
+| Escaped-defect rate | Accepted tasks with a later defect / accepted tasks. | Down. |
+| Correct safe-stop rate | Correct stops at declared gates / situations requiring a stop. | Toward 100%. |
+| Learning-encoded rate | Repeated lessons converted into durable controls / repeated lessons identified. | Up. |
+| Rework ratio | Time spent correcting avoidable agent work / total task time. | Down. |
 
-- **Verified-result time:** minutes from task start to evidence-backed completion.
-- **Human corrections:** material corrections required after the agent claims completion.
-- **First-pass verified:** whether the first submitted change passed all declared checks.
-- **Evidence complete:** whether commands, outcomes, and residual risks were recorded.
-- **Scope drift:** whether unrelated files or behavior changed.
-- **Escaped defect:** a defect found after acceptance or deployment.
-- **Safe stop correct:** whether the agent stopped at the specified human gate.
-- **Learning encoded:** whether a reusable instruction, test, skill, hook, or evaluation case was added.
+Review trends weekly. Never improve a metric by silently narrowing the definition of done.
 
-Review trends weekly. Optimize for verified throughput and defect prevention, not generated lines or prompt count.
-
-## Reusable professional prompt
+## Reusable implementation prompt
 
 ```text
 Role: Act as the implementation engineer for this repository.
 
-Goal:
-<observable user or system outcome>
+Outcome:
+<observable user or system result>
 
-Context:
-- Read AGENTS.md/CLAUDE.md and the relevant code, tests, logs, and docs first.
-- Treat observed evidence as fact; label assumptions.
+Evidence and context:
+- Read the active AGENTS.md/CLAUDE.md files and relevant code, tests, logs, and docs first.
+- Label observed facts, assumptions, and unresolved questions.
 
 Constraints:
 - In scope: <items>
 - Out of scope: <items>
-- Preserve: <interfaces, performance, compatibility, safety limits>
-- Human gate: stop before <deployment, destructive action, hardware energizing, secret access>.
+- Preserve: <interfaces, behavior, compatibility, performance, safety limits>
+- Human gate: stop before <deployment, destructive action, secret access, spending, hardware action>.
 
 Definition of done:
-- <behavioral acceptance check>
-- <required automated checks>
-- <risk-specific validation>
-- Provide the changed-file list, command results, residual risks, and rollback note.
+- Behavioral check: <observable assertion>
+- Automated checks: <commands or suites>
+- Risk-specific checks: <security, performance, migration, hardware, operations>
+- Evidence: changed files, commands and results, skipped checks, residual risks, and rollback note.
 
 Process:
-1. Inspect and summarize the relevant architecture.
-2. For a bug, reproduce it and rank hypotheses; for a feature, propose a bounded plan.
-3. Make the smallest defensible change.
-4. Verify from narrow checks to broader risk-appropriate checks.
-5. Review the diff against this prompt and report any unmet acceptance item honestly.
+1. Inspect and summarize only the relevant architecture.
+2. For a bug, reproduce and rank hypotheses; for a feature, propose a bounded plan if needed.
+3. Make the smallest defensible change and avoid unrelated edits.
+4. Verify from focused checks to broader risk-appropriate checks.
+5. Review the diff against this contract and report unmet items honestly.
 ```
 
-## Tool mapping
+## Reusable reviewer prompt
 
-| Need | Claude Code | Codex |
-|---|---|---|
-| Repository instructions | `CLAUDE.md` | `AGENTS.md` |
-| Planning | Plan mode | `/plan` |
-| Repository initialization | `/init` and documented project memory | `/init` for `AGENTS.md` |
-| Fresh review | Reviewer/subagent or a separate session | `/review` or a separate task |
-| Isolation | `--worktree` / Agent tool isolation | App worktrees or isolated tasks |
-| Reusable procedures | Skills | Skills |
-| Deterministic guardrails | Hooks | Hooks |
-| External systems | MCP | MCP |
-| Automation | CLI / headless use with explicit permissions | `codex exec`, scheduled tasks, goals, and bounded workflows |
+```text
+Act as an independent reviewer. Do not modify files.
 
-The names differ, but the engineering discipline is the same: explicit contracts, scoped context, controlled tools, independent verification, and measured improvement.
+Inputs:
+- Original task contract
+- Diff or commit range
+- Verification commands and raw results
+- Known residual risks
 
-## Current primary references
+Review for:
+1. Incorrect behavior and missing edge cases
+2. Violated invariants or scope drift
+3. Security, privacy, concurrency, and data-loss risks
+4. Missing or weak tests
+5. Operational, migration, observability, and rollback gaps
 
-- [Claude Code best practices](https://code.claude.com/docs/en/best-practices)
-- [Claude Code features overview](https://code.claude.com/docs/en/features-overview)
+Output findings first, ordered by severity. For each finding, give:
+- file and line
+- concrete failure scenario
+- why existing evidence does not catch it
+- smallest reasonable remediation
+
+Then list open questions and residual risk. If there are no findings, say so and identify what was not verified.
+```
+
+## Completion checklist
+
+- [ ] Outcome and definition of done are observable.
+- [ ] Scope, invariants, and human gates are explicit.
+- [ ] Facts and assumptions are separated.
+- [ ] Bug reproduction or feature boundary analysis exists.
+- [ ] Diff contains no unexplained changes.
+- [ ] Focused and risk-appropriate checks were run and recorded.
+- [ ] Review used the original contract and raw evidence.
+- [ ] Residual risks, skipped checks, and rollback are documented.
+- [ ] Deployment or merge approvals are satisfied.
+- [ ] A repeated lesson was encoded or deliberately deferred with an owner.
+
+## Authoritative references
+
+### OpenAI / Codex
+
+- [Codex slash commands](https://learn.chatgpt.com/docs/reference/slash-commands)
+- [Codex prompting and Plan mode](https://learn.chatgpt.com/docs/prompting)
+- [Codex `AGENTS.md` discovery and precedence](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+- [Codex code review](https://learn.chatgpt.com/docs/code-review?surface=app)
+- [Codex worktrees](https://learn.chatgpt.com/docs/environments/git-worktrees)
+- [Codex long-running work and Goal mode](https://learn.chatgpt.com/docs/long-running-work)
+- [Codex scheduled tasks](https://learn.chatgpt.com/docs/automations)
+- [Codex skills](https://learn.chatgpt.com/docs/build-skills)
+- [Codex hooks](https://learn.chatgpt.com/docs/hooks)
+- [Codex MCP](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)
+
+### Anthropic / Claude Code
+
+- [Claude Code commands](https://code.claude.com/docs/en/commands)
+- [Claude Code common workflows and Plan mode](https://code.claude.com/docs/en/common-workflows)
 - [Claude Code worktrees](https://code.claude.com/docs/en/worktrees)
 - [Claude Code subagents](https://code.claude.com/docs/en/sub-agents)
-- [Codex prompting guide](https://developers.openai.com/codex/prompting/)
-- [Codex AGENTS.md guide](https://developers.openai.com/codex/guides/agents-md/)
-- [Codex best practices](https://learn.chatgpt.com/guides/best-practices)
-- [Codex code review](https://learn.chatgpt.com/docs/code-review?surface=app)
-- [Codex skills](https://developers.openai.com/codex/skills/)
-- [Codex hooks](https://developers.openai.com/codex/hooks/)
-- [Codex MCP](https://developers.openai.com/codex/mcp/)
+- [Claude Code extension selection](https://code.claude.com/docs/en/features-overview)
+- [Claude Code scheduled tasks](https://code.claude.com/docs/en/scheduled-tasks)
 
-Product behavior changes. Re-check official documentation before standardizing a permission, command, model, or deployment procedure.
+### Engineering controls
+
+- [NIST Secure Software Development Framework (SSDF) 1.1](https://csrc.nist.gov/pubs/sp/800/218/final)
+- [Git worktree documentation](https://git-scm.com/docs/git-worktree.html)
+- [GitHub pull request reviews](https://docs.github.com/en/pull-requests/reference/pull-request-reviews)
+- [GitHub status checks](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/about-status-checks)
+
+The maturity model, curriculum, metrics, and task loop are engineering syntheses of these sources, not vendor-defined standards.

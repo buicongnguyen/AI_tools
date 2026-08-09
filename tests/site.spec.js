@@ -2,12 +2,14 @@ import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 const pages = [
-  ["/index.html", "AI Engineering Launchpad"],
-  ["/model-selection.html", "Model Selection for AI Software Engineering"],
-  ["/loop-engineering.html", "Loop Engineering"],
-  ["/professional-ai-engineering.html", "Professional Software Engineering with Claude Code + Codex"],
-  ["/software-engineering-cases.html", "Practical Software Engineering with Claude Code + Codex"],
-  ["/404.html", "Page not found"]
+  ["index.html", "AI Engineering Launchpad"],
+  ["model-selection.html", "Model Selection for AI Software Engineering"],
+  ["loop-engineering.html", "Loop Engineering"],
+  ["professional-ai-engineering.html", "Professional Software Engineering with Claude Code + Codex"],
+  ["professional-practice-guide-en.html", "Professional AI-Assisted Software Engineering with Claude Code and Codex"],
+  ["professional-practice-guide-vi.html", "Kỹ thuật phần mềm chuyên nghiệp với Claude Code và Codex"],
+  ["software-engineering-cases.html", "Practical Software Engineering with Claude Code + Codex"],
+  ["404.html", "Page not found"]
 ];
 
 for (const [url, heading] of pages) {
@@ -28,7 +30,7 @@ for (const [url, heading] of pages) {
 }
 
 test("professional guide synchronizes Claude and Codex views", async ({ page }) => {
-  await page.goto("/professional-ai-engineering.html");
+  await page.goto("professional-ai-engineering.html");
   await page.locator('#start [data-tool-choice="codex"]').click();
   await expect(page.locator("html")).toHaveAttribute("data-tool-view", "codex");
   await expect(page.locator('[data-tool-choice="codex"][aria-pressed="true"]')).toHaveCount(12);
@@ -36,7 +38,7 @@ test("professional guide synchronizes Claude and Codex views", async ({ page }) 
 });
 
 test("casebook filters work and tool selection synchronizes", async ({ page }) => {
-  await page.goto("/software-engineering-cases.html");
+  await page.goto("software-engineering-cases.html");
   await page.locator('[data-filter="performance"]').click();
   await expect(page.locator(".case:visible")).toHaveCount(1);
   await expect(page.locator("#case-performance")).toBeVisible();
@@ -47,7 +49,7 @@ test("casebook filters work and tool selection synchronizes", async ({ page }) =
 });
 
 test("theme controls update the document theme", async ({ page }) => {
-  await page.goto("/index.html");
+  await page.goto("index.html");
   const before = await page.locator("html").getAttribute("data-theme");
   await page.locator("#theme-toggle").click();
   const after = await page.locator("html").getAttribute("data-theme");
@@ -55,14 +57,14 @@ test("theme controls update the document theme", async ({ page }) => {
 });
 
 test("model guide switches between Claude and OpenAI guidance", async ({ page }) => {
-  await page.goto("/model-selection.html");
+  await page.goto("model-selection.html");
   await expect(page.locator('[data-view-panel="claude"]')).toBeVisible();
   await page.locator('[data-view-choice="openai"]').click();
   await expect(page.locator('[data-view-panel="openai"]')).toBeVisible();
   await expect(page.locator('[data-view-panel="claude"]')).toBeHidden();
 });
 
-for (const [url] of pages.slice(0, 5)) {
+for (const [url] of pages.filter(([url]) => url !== "404.html")) {
   test(`${url} has no horizontal overflow at mobile width`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(url);
