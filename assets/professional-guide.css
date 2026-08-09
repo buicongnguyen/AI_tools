@@ -37,12 +37,12 @@ a { color:var(--accent-2); }
 .guide-content blockquote { margin:20px 0; padding:14px 18px; border-left:4px solid var(--accent); border-radius:8px; background:var(--soft); }
 .guide-content blockquote p { margin:0; }
 code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
-:not(pre) > code { padding:.12em .34em; border:1px solid var(--line); border-radius:5px; background:var(--paper); }
+:not(pre) > code { overflow-wrap:anywhere; word-break:break-word; padding:.12em .34em; border:1px solid var(--line); border-radius:5px; background:var(--paper); }
 pre { max-width:100%; overflow:auto; padding:17px; border-radius:12px; color:var(--code-ink); background:var(--code); }
-.table-wrap { max-width:100%; margin:20px 0; overflow-x:auto; border:1px solid var(--line); border-radius:12px; }
+.table-wrap { width:100%; min-width:0; max-width:100%; margin:20px 0; overflow-x:auto; border:1px solid var(--line); border-radius:12px; }
 table { width:100%; border-collapse:collapse; background:var(--card); }
 caption { padding:12px; color:var(--muted); background:var(--paper); font-weight:750; text-align:left; }
-th,td { min-width:150px; padding:11px 12px; border:1px solid var(--line); text-align:left; vertical-align:top; }
+th,td { min-width:150px; overflow-wrap:anywhere; padding:11px 12px; border:1px solid var(--line); text-align:left; vertical-align:top; }
 th { background:var(--soft); }
 .diagram-card { margin:24px 0; padding:20px; border:1px solid var(--line); border-radius:16px; background:var(--paper); }
 .diagram-card figcaption { font-size:1.2rem; font-weight:850; }
@@ -56,7 +56,7 @@ summary { cursor:pointer; font-weight:750; }
 .check { color:var(--accent); font-size:1.15em; }
 footer { padding:24px 0; border-top:1px solid var(--line); color:var(--muted); background:var(--card); }
 @media (max-width:900px) {
-  .guide-layout { grid-template-columns:1fr; }
+  .guide-layout { grid-template-columns:minmax(0,1fr); }
   .toc { position:static; max-height:none; }
 }
 @media (max-width:620px) {
